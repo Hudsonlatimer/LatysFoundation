@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Laty's Foundation - Scholarship Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <link rel="icon" href="assets/main.png" type="image/png" />
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #1a1a1a; color: #f1f1f1; }
+        .nav-link-active { color: #c8102e; position: relative; }
+        .nav-link-active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background-color: #c8102e; }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header id="navbar" class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0"><a href="index.html" class="flex items-center space-x-2"><img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a></div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our Story</a>
+                        <a href="about.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About Us</a>
+                        <a href="scholarships.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our Story</a>
+                <a href="about.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About Us</a>
+                <a href="scholarships.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Application Closed Notice -->
+        <section id="application-closed" class="py-20 sm:py-28 hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-white uppercase">Scholarship <span class="text-[#c8102e]">Application</span></h1>
+                </div>
+
+                <div class="max-w-2xl mx-auto bg-[#2a2a2a] border-2 border-[#c8102e] p-8 sm:p-12 rounded-lg shadow-xl text-center">
+                    <i class="fas fa-calendar-times text-6xl text-[#c8102e] mb-6"></i>
+                    <h2 class="text-3xl font-bold text-white mb-4">Applications Currently Closed</h2>
+                    <p class="text-gray-300 mb-6">Thank you for your interest in the Laty's Foundation Scholarship Program. Applications for the current cycle are now closed.</p>
+                    <p class="text-gray-300 mb-8">Please check back later for future application periods, or visit our scholarships page for more information about our program.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="scholarships.html" class="bg-[#c8102e] text-white font-bold py-3 px-6 rounded-lg text-lg uppercase hover:bg-red-700 transition-transform transform hover:scale-105 duration-300 inline-block">
+                            View Scholarship Info
+                        </a>
+                        <a href="contact.html" class="bg-transparent border-2 border-white text-white font-bold py-3 px-6 rounded-lg text-lg uppercase hover:bg-white hover:text-[#1a1a1a] transition-all duration-300 inline-block">
+                            Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Form Section (Hidden) -->
+        <section id="application" class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-white uppercase">Scholarship <span class="text-[#c8102e]">Application</span></h1>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-300">Complete this form to apply for the Laty's Foundation Scholarship. Please ensure all information is accurate and complete.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto bg-[#2a2a2a] p-8 sm:p-12 rounded-lg shadow-xl">
+                        <!-- Error Message Display -->
+                        <div id="error-message" class="hidden mb-6 p-4 bg-red-600 text-white rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle mr-3"></i>
+                                <div>
+                                    <p class="font-semibold">Please correct the following errors:</p>
+                                    <ul id="error-list" class="list-disc list-inside mt-2 text-sm"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form action="https://formspree.io/f/xzdggnoa" method="POST" enctype="multipart/form-data">
+                        <!-- Hidden fields for Formspree configuration -->
+                        <input type="hidden" name="_subject" value="New Scholarship Application - Laty's Foundation">
+                        <input type="hidden" name="_next" value="https://noahlatimer.ca/thank-you.html?form=scholarship">
+
+                        <!-- Personal Information Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-user mr-3"></i>Personal Information
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="first_name" class="block text-sm font-medium text-gray-300 mb-2">First Name *</label>
+                                    <input type="text" name="first_name" id="first_name" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-4 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div>
+                                    <label for="last_name" class="block text-sm font-medium text-gray-300 mb-2">Last Name *</label>
+                                    <input type="text" name="last_name" id="last_name" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
+                                    <input type="email" name="email" id="email" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number *</label>
+                                    <input type="tel" name="phone" id="phone" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div class="relative">
+                                    <label for="date_of_birth" class="block text-sm font-medium text-gray-300 mb-2">Date of Birth *</label>
+                                    <input type="text" name="date_of_birth" id="date_of_birth" required readonly class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base cursor-pointer" placeholder="Select your date of birth">
+                                    <i class="fas fa-calendar-alt absolute right-3 top-12 text-gray-400 pointer-events-none"></i>
+                                    
+                                    <!-- Custom Calendar Widget -->
+                                    <div id="calendar-widget" class="hidden absolute top-full left-0 mt-2 bg-[#2a2a2a] border-2 border-gray-500 rounded-lg shadow-xl z-50 p-4 w-80 sm:w-80 max-w-[calc(100vw-2rem)]">
+                                        <!-- Calendar Header -->
+                                        <div class="flex items-center justify-between mb-4">
+                                            <button type="button" id="prev-month" class="text-gray-300 hover:text-[#c8102e] transition-colors duration-300">
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <div class="flex space-x-2">
+                                                <select id="month-select" class="bg-[#1a1a1a] text-white border border-gray-500 rounded px-2 py-1 text-sm">
+                                                    <option value="0">January</option>
+                                                    <option value="1">February</option>
+                                                    <option value="2">March</option>
+                                                    <option value="3">April</option>
+                                                    <option value="4">May</option>
+                                                    <option value="5">June</option>
+                                                    <option value="6">July</option>
+                                                    <option value="7">August</option>
+                                                    <option value="8">September</option>
+                                                    <option value="9">October</option>
+                                                    <option value="10">November</option>
+                                                    <option value="11">December</option>
+                                                </select>
+                                                <select id="year-select" class="bg-[#1a1a1a] text-white border border-gray-500 rounded px-2 py-1 text-sm">
+                                                    <!-- Years will be populated by JavaScript -->
+                                                </select>
+                                            </div>
+                                            <button type="button" id="next-month" class="text-gray-300 hover:text-[#c8102e] transition-colors duration-300">
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Calendar Grid -->
+                                        <div class="grid grid-cols-7 gap-1 mb-2">
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Sun</div>
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Mon</div>
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Tue</div>
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Wed</div>
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Thu</div>
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Fri</div>
+                                            <div class="text-center text-gray-400 text-sm py-2 font-semibold">Sat</div>
+                                        </div>
+                                        <div id="calendar-days" class="grid grid-cols-7 gap-1">
+                                            <!-- Days will be populated by JavaScript -->
+                                        </div>
+                                        
+                                        <!-- Calendar Actions -->
+                                        <div class="flex justify-between mt-4 pt-3 border-t border-gray-600">
+                                            <button type="button" id="calendar-today" class="text-[#c8102e] hover:text-red-400 text-sm transition-colors duration-300">Today</button>
+                                            <button type="button" id="calendar-clear" class="text-gray-400 hover:text-white text-sm transition-colors duration-300">Clear</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="country_born" class="block text-sm font-medium text-gray-300 mb-2">Country of Birth *</label>
+                                    <select name="country_born" id="country_born" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                        <option value="">Select Country</option>
+                                        <option value="Canada">Canada</option>
+                                        <option value="USA">United States</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="province_state_born" class="block text-sm font-medium text-gray-300 mb-2">Province/State of Birth *</label>
+                                    <select name="province_state_born" id="province_state_born" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                        <option value="">Select Province/State</option>
+                                        <!-- Options will be populated based on country selection -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mt-6">
+                                <label for="address" class="block text-sm font-medium text-gray-300 mb-2">Current Address *</label>
+                                <textarea name="address" id="address" rows="3" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="Street address, city, province, postal code"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Academic Information Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-graduation-cap mr-3"></i>Academic Information
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="current_school" class="block text-sm font-medium text-gray-300 mb-2">Current School/Institution *</label>
+                                    <input type="text" name="current_school" id="current_school" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div>
+                                    <label for="grade_level" class="block text-sm font-medium text-gray-300 mb-2">Current Grade/Year *</label>
+                                    <select name="grade_level" id="grade_level" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                        <option value="">Select Grade/Year</option>
+                                        <option value="Grade 9">Grade 9</option>
+                                        <option value="Grade 10">Grade 10</option>
+                                        <option value="Grade 11">Grade 11</option>
+                                        <option value="Grade 12">Grade 12</option>
+                                        <option value="1st Year University">1st Year University</option>
+                                        <option value="2nd Year University">2nd Year University</option>
+                                        <option value="3rd Year University">3rd Year University</option>
+                                        <option value="4th Year University">4th Year University</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="gpa" class="block text-sm font-medium text-gray-300 mb-2">Current GPA/Average *</label>
+                                    <input type="text" name="gpa" id="gpa" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="e.g. 3.5 (GPA) or 85% (Average)">
+                                </div>
+                                <div>
+                                    <label for="intended_school" class="block text-sm font-medium text-gray-300 mb-2">Intended School *</label>
+                                    <select name="intended_school" id="intended_school" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                        <option value="">Select School</option>
+                                        <option value="Northeast Generals Academy">Northeast Generals Academy</option>
+                                        <option value="Mount Academy">Mount Academy</option>
+                                        <option value="Dalhousie University">Dalhousie University</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="intended_program" class="block text-sm font-medium text-gray-300 mb-2">Intended Program of Study <span id="program-required-indicator" class="hidden">*</span></label>
+                                    <input type="text" name="intended_program" id="intended_program" disabled class="w-full bg-[#0a0a0a] border-2 border-gray-600 text-gray-500 py-3 px-4 rounded-lg focus:outline-none cursor-not-allowed" placeholder="Select Dalhousie University to enable this field">
+                                    <p id="program-help-text" class="text-gray-500 text-sm mt-2">This field is only required for Dalhousie University applicants</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hockey Information Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-hockey-puck mr-3"></i>Hockey Experience
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="current_team" class="block text-sm font-medium text-gray-300 mb-2">Current Hockey Team *</label>
+                                    <input type="text" name="current_team" id="current_team" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div>
+                                    <label for="hockey_league" class="block text-sm font-medium text-gray-300 mb-2">League/Organization *</label>
+                                    <input type="text" name="hockey_league" id="hockey_league" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                                <div>
+                                    <label for="position" class="block text-sm font-medium text-gray-300 mb-2">Position *</label>
+                                    <select name="position" id="position" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                        <option value="">Select Position</option>
+                                        <option value="Forward">Forward</option>
+                                        <option value="Defense">Defense</option>
+                                        <option value="Goalie">Goalie</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="years_playing" class="block text-sm font-medium text-gray-300 mb-2">Years Playing Hockey *</label>
+                                    <input type="number" name="years_playing" id="years_playing" min="1" max="20" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                </div>
+                            </div>
+
+                            <div class="mt-6">
+                                <label for="hockey_achievements" class="block text-sm font-medium text-gray-300 mb-2">Hockey Achievements & Awards *</label>
+                                <textarea name="hockey_achievements" id="hockey_achievements" rows="4" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="List any awards, championships, or notable achievements in hockey"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Financial Need Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-dollar-sign mr-3"></i>Financial Information
+                            </h2>
+                            
+                            <div>
+                                <label for="financial_need" class="block text-sm font-medium text-gray-300 mb-2">Describe Your Financial Need *</label>
+                                <textarea name="financial_need" id="financial_need" rows="5" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="Please explain your financial circumstances and how this scholarship would help you pursue your education and hockey career."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Essay Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-pen mr-3"></i>Essay Question
+                            </h2>
+                            
+                            <div>
+                                <label for="essay" class="block text-sm font-medium text-gray-300 mb-2">How has hockey shaped your character? (500 words maximum) *</label>
+                                <p class="text-sm text-gray-400 mb-3">Write or paste your essay about how hockey has influenced your values, work ethic, and personal growth. Include specific examples and relate your response to Noah's core values: positive attitude, respect, approachable, hard work, outgoing, and humble.</p>
+
+                                <!-- AI Usage Warning -->
+                                <div class="bg-red-900 bg-opacity-20 border-l-4 border-red-500 rounded p-4 mb-4">
+                                    <div class="flex items-start">
+                                        <i class="fas fa-exclamation-triangle text-red-500 text-xl mr-3 mt-0.5"></i>
+                                        <div>
+                                            <h3 class="text-red-400 font-bold mb-2">Authenticity Policy</h3>
+                                            <p class="text-gray-200 text-sm mb-2">All essays must be entirely your own original work. Use of automated writing tools is strictly prohibited. All submissions are reviewed for authenticity.</p>
+                                            <p class="text-red-300 text-sm font-semibold">Applicants found submitting work that is not their own will be permanently disqualified from this and all future scholarship opportunities with Laty's Foundation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <textarea name="essay" id="essay" rows="15" maxlength="4000" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="Write or paste your essay here (maximum 500 words)..."></textarea>
+                                <p class="text-gray-400 text-sm mt-2"><span id="word-count">0</span> / 500 words</p>
+                            </div>
+                        </div>
+
+                        <!-- Leadership & Community Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-users mr-3"></i>Leadership & Community Involvement
+                            </h2>
+                            
+                            <div>
+                                <label for="leadership_activities" class="block text-sm font-medium text-gray-300 mb-2">Leadership Roles & Community Activities *</label>
+                                <textarea name="leadership_activities" id="leadership_activities" rows="4" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="Describe any leadership positions, volunteer work, or community involvement (both hockey-related and other activities)"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- References Section -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-address-book mr-3"></i>References
+                            </h2>
+                            
+                            <p class="text-gray-400 mb-6">Please provide at least one reference who can speak to your character, athletic ability, and academic performance. A second reference is optional but recommended.</p>
+                            
+                            <!-- Reference 1 -->
+                            <div class="mb-8 p-6 bg-[#1a1a1a] rounded-lg">
+                                <h3 class="text-lg font-semibold text-white mb-4">Reference 1 *</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="ref1_name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                                        <input type="text" name="ref1_name" id="ref1_name" required class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                    </div>
+                                    <div>
+                                        <label for="ref1_relationship" class="block text-sm font-medium text-gray-300 mb-2">Relationship to You</label>
+                                        <input type="text" name="ref1_relationship" id="ref1_relationship" required class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="e.g. Hockey Coach, Teacher">
+                                    </div>
+                                    <div>
+                                        <label for="ref1_email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                                        <input type="email" name="ref1_email" id="ref1_email" required class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                    </div>
+                                    <div>
+                                        <label for="ref1_phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                                        <input type="tel" name="ref1_phone" id="ref1_phone" required class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reference 2 (Optional) -->
+                            <div class="mb-6 p-6 bg-[#1a1a1a] rounded-lg">
+                                <h3 class="text-lg font-semibold text-white mb-4">Reference 2 <span class="text-gray-400 text-sm font-normal">(Optional)</span></h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="ref2_name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                                        <input type="text" name="ref2_name" id="ref2_name" class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                    </div>
+                                    <div>
+                                        <label for="ref2_relationship" class="block text-sm font-medium text-gray-300 mb-2">Relationship to You</label>
+                                        <input type="text" name="ref2_relationship" id="ref2_relationship" class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="e.g. Teacher, Community Leader">
+                                    </div>
+                                    <div>
+                                        <label for="ref2_email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                                        <input type="email" name="ref2_email" id="ref2_email" class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                    </div>
+                                    <div>
+                                        <label for="ref2_phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                                        <input type="tel" name="ref2_phone" id="ref2_phone" class="w-full bg-[#2a2a2a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="mb-12">
+                            <h2 class="text-2xl font-bold text-[#c8102e] mb-6 flex items-center">
+                                <i class="fas fa-info-circle mr-3"></i>Additional Information
+                            </h2>
+                            
+                            <div>
+                                <label for="additional_info" class="block text-sm font-medium text-gray-300 mb-2">Is there anything else you'd like us to know? *</label>
+                                <textarea name="additional_info" id="additional_info" rows="4" required class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base" placeholder="Any additional information that would help us understand your application better"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Declaration -->
+                        <div class="mb-8">
+                            <div class="flex items-start space-x-3">
+                                <input type="checkbox" name="declaration" id="declaration" required class="mt-1 w-5 h-5 text-[#c8102e] bg-[#1a1a1a] border-gray-500 rounded focus:ring-[#c8102e] focus:ring-2">
+                                <label for="declaration" class="text-sm text-gray-300">
+                                    I declare that all information provided in this application is true and complete to the best of my knowledge. I understand that any false information may result in the rejection of my application or revocation of any scholarship awarded. *
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button type="submit" class="bg-[#c8102e] text-white font-bold py-4 px-12 rounded-lg text-xl uppercase hover:bg-red-700 transition-transform transform hover:scale-105 duration-300">
+                                Submit Application
+                            </button>
+                            <p class="text-sm text-gray-400 mt-4">
+                                Please review all information before submitting. You will receive a confirmation email once your application is received.
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4"><img class="h-12 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships and community support.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a></li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our Story</a></li>
+                        <li><a href="scholarships.html" class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="merch.html" class="hover:text-[#c8102e] transition-colors duration-300">Merch</a></li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#c8102e]"></i><a href="mailto:Latysfoundation@gmail.com" class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-[#c8102e]"></i><span>(786) 883-5208</span></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-900 py-4"><div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm"><p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p></div></div>
+    </footer>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden')); });
+
+            // --- Country/Province Selection Logic ---
+            const countrySelect = document.getElementById('country_born');
+            const provinceStateSelect = document.getElementById('province_state_born');
+
+            const canadianProvinces = [
+                'Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 
+                'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 
+                'Nunavut', 'Ontario', 'Prince Edward Island', 'Quebec', 
+                'Saskatchewan', 'Yukon'
+            ];
+
+            const usStates = [
+                'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 
+                'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 
+                'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 
+                'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 
+                'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 
+                'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 
+                'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 
+                'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 
+                'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 
+                'West Virginia', 'Wisconsin', 'Wyoming'
+            ];
+
+            function updateProvinceState() {
+                const selectedCountry = countrySelect.value;
+                provinceStateSelect.innerHTML = '<option value="">Select Province/State</option>';
+
+                if (selectedCountry === 'Canada') {
+                    canadianProvinces.forEach(province => {
+                        const option = document.createElement('option');
+                        option.value = province;
+                        option.textContent = province;
+                        provinceStateSelect.appendChild(option);
+                    });
+                } else if (selectedCountry === 'USA') {
+                    usStates.forEach(state => {
+                        const option = document.createElement('option');
+                        option.value = state;
+                        option.textContent = state;
+                        provinceStateSelect.appendChild(option);
+                    });
+                }
+            }
+
+            countrySelect.addEventListener('change', updateProvinceState);
+
+            // --- Intended School/Program Logic ---
+            const intendedSchoolSelect = document.getElementById('intended_school');
+            const intendedProgramInput = document.getElementById('intended_program');
+            const programRequiredIndicator = document.getElementById('program-required-indicator');
+            const programHelpText = document.getElementById('program-help-text');
+
+            function updateProgramField() {
+                const selectedSchool = intendedSchoolSelect.value;
+                
+                if (selectedSchool === 'Dalhousie University') {
+                    // Enable and make required for Dalhousie University
+                    intendedProgramInput.disabled = false;
+                    intendedProgramInput.required = true;
+                    intendedProgramInput.className = 'w-full bg-[#1a1a1a] border-2 border-gray-500 text-white py-3 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e] text-base';
+                    intendedProgramInput.placeholder = 'e.g. Business, Engineering, Computer Science, etc.';
+                    programRequiredIndicator.classList.remove('hidden');
+                    programHelpText.textContent = 'Please specify your intended program of study at Dalhousie University';
+                    programHelpText.className = 'text-gray-400 text-sm mt-2';
+                } else if (selectedSchool && selectedSchool !== 'Dalhousie University') {
+                    // Disable for other schools
+                    intendedProgramInput.disabled = true;
+                    intendedProgramInput.required = false;
+                    intendedProgramInput.value = '';
+                    intendedProgramInput.className = 'w-full bg-[#0a0a0a] border-2 border-gray-600 text-gray-500 py-3 px-4 rounded-lg focus:outline-none cursor-not-allowed';
+                    intendedProgramInput.placeholder = 'Not required for this school';
+                    programRequiredIndicator.classList.add('hidden');
+                    programHelpText.textContent = 'Program of study is not required for this school';
+                    programHelpText.className = 'text-gray-500 text-sm mt-2';
+                } else {
+                    // No school selected
+                    intendedProgramInput.disabled = true;
+                    intendedProgramInput.required = false;
+                    intendedProgramInput.value = '';
+                    intendedProgramInput.className = 'w-full bg-[#0a0a0a] border-2 border-gray-600 text-gray-500 py-3 px-4 rounded-lg focus:outline-none cursor-not-allowed';
+                    intendedProgramInput.placeholder = 'Select Dalhousie University to enable this field';
+                    programRequiredIndicator.classList.add('hidden');
+                    programHelpText.textContent = 'This field is only required for Dalhousie University applicants';
+                    programHelpText.className = 'text-gray-500 text-sm mt-2';
+                }
+            }
+
+            intendedSchoolSelect.addEventListener('change', updateProgramField);
+
+            // --- Custom Calendar Widget ---
+            const dateOfBirthInput = document.getElementById('date_of_birth');
+            const calendarWidget = document.getElementById('calendar-widget');
+            const monthSelect = document.getElementById('month-select');
+            const yearSelect = document.getElementById('year-select');
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+            const calendarDays = document.getElementById('calendar-days');
+            const todayBtn = document.getElementById('calendar-today');
+            const clearBtn = document.getElementById('calendar-clear');
+
+            let currentMonth = new Date().getMonth();
+            let currentYear = new Date().getFullYear();
+            let selectedDate = null;
+
+            // Populate year dropdown (1950-2020 for age eligibility)
+            function populateYears() {
+                const currentYearValue = new Date().getFullYear();
+                for (let year = currentYearValue - 5; year >= 1950; year--) {
+                    const option = document.createElement('option');
+                    option.value = year;
+                    option.textContent = year;
+                    yearSelect.appendChild(option);
+                }
+            }
+
+            // Format date for display
+            function formatDate(date) {
+                const months = ['January', 'February', 'March', 'April', 'May', 'June',
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+                return `${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+            }
+
+            // Format date for form submission (YYYY-MM-DD)
+            function formatDateForSubmission(date) {
+                const year = date.getFullYear();
+                const month = (date.getMonth() + 1).toString().padStart(2, '0');
+                const day = date.getDate().toString().padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            // Generate calendar days
+            function generateCalendar(month, year) {
+                calendarDays.innerHTML = '';
+                
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const today = new Date();
+                
+                // Add empty cells for previous month
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'h-8';
+                    calendarDays.appendChild(emptyDay);
+                }
+                
+                // Add days of the month
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayElement = document.createElement('button');
+                    dayElement.type = 'button';
+                    dayElement.textContent = day;
+                    dayElement.className = 'h-8 w-8 text-sm rounded hover:bg-[#c8102e] hover:text-white transition-colors duration-200 text-gray-300';
+                    
+                    const dayDate = new Date(year, month, day);
+                    
+                    // Highlight today
+                    if (dayDate.toDateString() === today.toDateString()) {
+                        dayElement.classList.add('bg-gray-600', 'text-white');
+                    }
+                    
+                    // Highlight selected date
+                    if (selectedDate && dayDate.toDateString() === selectedDate.toDateString()) {
+                        dayElement.classList.remove('bg-gray-600', 'text-gray-300');
+                        dayElement.classList.add('bg-[#c8102e]', 'text-white');
+                    }
+                    
+                    dayElement.addEventListener('click', () => selectDate(dayDate));
+                    calendarDays.appendChild(dayElement);
+                }
+                
+                // Update month and year selects
+                monthSelect.value = month;
+                yearSelect.value = year;
+            }
+
+            // Select a date
+            function selectDate(date) {
+                selectedDate = date;
+                dateOfBirthInput.value = formatDate(date);
+                dateOfBirthInput.setAttribute('data-value', formatDateForSubmission(date));
+                calendarWidget.classList.add('hidden');
+                clearFieldError('date_of_birth');
+            }
+
+            // Show/hide calendar
+            dateOfBirthInput.addEventListener('click', () => {
+                calendarWidget.classList.toggle('hidden');
+                if (!calendarWidget.classList.contains('hidden')) {
+                    generateCalendar(currentMonth, currentYear);
+                }
+            });
+
+            // Month/Year navigation
+            prevMonthBtn.addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+
+            nextMonthBtn.addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+
+            monthSelect.addEventListener('change', () => {
+                currentMonth = parseInt(monthSelect.value);
+                generateCalendar(currentMonth, currentYear);
+            });
+
+            yearSelect.addEventListener('change', () => {
+                currentYear = parseInt(yearSelect.value);
+                generateCalendar(currentMonth, currentYear);
+            });
+
+            // Today button
+            todayBtn.addEventListener('click', () => {
+                const today = new Date();
+                currentMonth = today.getMonth();
+                currentYear = today.getFullYear();
+                selectDate(today);
+            });
+
+            // Clear button
+            clearBtn.addEventListener('click', () => {
+                selectedDate = null;
+                dateOfBirthInput.value = '';
+                dateOfBirthInput.removeAttribute('data-value');
+                calendarWidget.classList.add('hidden');
+            });
+
+            // Close calendar when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!calendarWidget.contains(e.target) && e.target !== dateOfBirthInput) {
+                    calendarWidget.classList.add('hidden');
+                }
+            });
+
+            // Initialize
+            populateYears();
+
+            // File upload removed - now using textarea for essay
+
+            // --- Custom Validation Functions ---
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function validatePhone(phone) {
+                const re = /^[\+]?[1-9][\d]{0,15}$/;
+                return re.test(phone.replace(/\s+/g, ''));
+            }
+
+            function validateGPA(gpa) {
+                // Remove any whitespace and convert to lowercase
+                const cleanGpa = gpa.trim().toLowerCase();
+                
+                // Check if it's a percentage (ends with %)
+                if (cleanGpa.endsWith('%')) {
+                    const percentage = parseFloat(cleanGpa.replace('%', ''));
+                    return !isNaN(percentage) && percentage >= 0 && percentage <= 100;
+                }
+                
+                // Check if it's a GPA (0.0 to 4.0)
+                const num = parseFloat(cleanGpa);
+                return !isNaN(num) && num >= 0 && num <= 4.0;
+            }
+
+            function validateAge(dateOfBirth) {
+                const today = new Date();
+                const birthDate = new Date(dateOfBirth);
+                const age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                
+                if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                    return age - 1;
+                }
+                return age;
+            }
+
+
+            function showFieldError(fieldId, message) {
+                const field = document.getElementById(fieldId);
+                field.classList.add('border-red-500', 'border-2');
+                field.classList.remove('border-gray-500');
+            }
+
+            function clearFieldError(fieldId) {
+                const field = document.getElementById(fieldId);
+                field.classList.remove('border-red-500');
+                field.classList.add('border-gray-500');
+            }
+
+            function showErrorMessage(errors) {
+                const errorMessage = document.getElementById('error-message');
+                const errorList = document.getElementById('error-list');
+                
+                errorList.innerHTML = '';
+                errors.forEach(error => {
+                    const li = document.createElement('li');
+                    li.textContent = error;
+                    errorList.appendChild(li);
+                });
+                
+                errorMessage.classList.remove('hidden');
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function hideErrorMessage() {
+                const errorMessage = document.getElementById('error-message');
+                errorMessage.classList.add('hidden');
+            }
+
+            function validateForm() {
+                const errors = [];
+                const requiredFields = [
+                    { id: 'first_name', name: 'First Name' },
+                    { id: 'last_name', name: 'Last Name' },
+                    { id: 'email', name: 'Email Address' },
+                    { id: 'phone', name: 'Phone Number' },
+                    { id: 'date_of_birth', name: 'Date of Birth' },
+                    { id: 'country_born', name: 'Country of Birth' },
+                    { id: 'province_state_born', name: 'Province/State of Birth' },
+                    { id: 'address', name: 'Current Address' },
+                    { id: 'current_school', name: 'Current School/Institution' },
+                    { id: 'grade_level', name: 'Current Grade/Year' },
+                    { id: 'gpa', name: 'Current GPA/Average' },
+                    { id: 'intended_school', name: 'Intended School' },
+                    { id: 'current_team', name: 'Current Hockey Team' },
+                    { id: 'hockey_league', name: 'League/Organization' },
+                    { id: 'position', name: 'Position' },
+                    { id: 'years_playing', name: 'Years Playing Hockey' },
+                    { id: 'hockey_achievements', name: 'Hockey Achievements & Awards' },
+                    { id: 'financial_need', name: 'Financial Need Description' },
+                    { id: 'essay', name: 'Essay Question' },
+                    { id: 'leadership_activities', name: 'Leadership & Community Activities' },
+                    { id: 'ref1_name', name: 'Reference 1 Name' },
+                    { id: 'ref1_relationship', name: 'Reference 1 Relationship' },
+                    { id: 'ref1_email', name: 'Reference 1 Email' },
+                    { id: 'ref1_phone', name: 'Reference 1 Phone' },
+                    { id: 'additional_info', name: 'Additional Information' },
+                    { id: 'declaration', name: 'Declaration Checkbox' }
+                ];
+
+                // Clear all previous error styles
+                requiredFields.forEach(field => {
+                    clearFieldError(field.id);
+                });
+
+                // Check required fields
+                requiredFields.forEach(field => {
+                    const element = document.getElementById(field.id);
+                    if (!element) return;
+                    
+                    if (element.type === 'checkbox') {
+                        if (!element.checked) {
+                            errors.push(`Please check the ${field.name}`);
+                            showFieldError(field.id, '');
+                        }
+                    } else if (element.value.trim() === '') {
+                        errors.push(`${field.name} is required`);
+                        showFieldError(field.id, '');
+                    }
+                });
+
+                // Check conditional fields
+                const selectedSchool = document.getElementById('intended_school').value;
+                const intendedProgram = document.getElementById('intended_program').value.trim();
+                
+                if (selectedSchool === 'Dalhousie University' && intendedProgram === '') {
+                    errors.push('Intended Program of Study is required for Dalhousie University');
+                    showFieldError('intended_program', '');
+                }
+
+                // Specific validations
+                const email = document.getElementById('email').value.trim();
+                if (email && !validateEmail(email)) {
+                    errors.push('Please enter a valid email address');
+                    showFieldError('email', '');
+                }
+
+                const phone = document.getElementById('phone').value.trim();
+                if (phone && !validatePhone(phone)) {
+                    errors.push('Please enter a valid phone number');
+                    showFieldError('phone', '');
+                }
+
+                const ref1Email = document.getElementById('ref1_email').value.trim();
+                if (ref1Email && !validateEmail(ref1Email)) {
+                    errors.push('Please enter a valid email for Reference 1');
+                    showFieldError('ref1_email', '');
+                }
+
+                // Reference 2 is optional, but if provided, email must be valid
+                const ref2Email = document.getElementById('ref2_email').value.trim();
+                if (ref2Email && !validateEmail(ref2Email)) {
+                    errors.push('Please enter a valid email for Reference 2');
+                    showFieldError('ref2_email', '');
+                }
+
+                // Check if Reference 2 is partially filled (require all fields if any field is filled)
+                const ref2Name = document.getElementById('ref2_name').value.trim();
+                const ref2Relationship = document.getElementById('ref2_relationship').value.trim();
+                const ref2Phone = document.getElementById('ref2_phone').value.trim();
+                
+                const ref2Fields = [ref2Name, ref2Email, ref2Relationship, ref2Phone];
+                const ref2FilledCount = ref2Fields.filter(field => field !== '').length;
+                
+                if (ref2FilledCount > 0 && ref2FilledCount < 4) {
+                    errors.push('If providing a second reference, please complete all Reference 2 fields');
+                    if (!ref2Name) showFieldError('ref2_name', '');
+                    if (!ref2Email) showFieldError('ref2_email', '');
+                    if (!ref2Relationship) showFieldError('ref2_relationship', '');
+                    if (!ref2Phone) showFieldError('ref2_phone', '');
+                }
+
+                const gpa = document.getElementById('gpa').value.trim();
+                if (gpa && !validateGPA(gpa)) {
+                    errors.push('GPA must be between 0.0-4.0 or Average must be between 0%-100%');
+                    showFieldError('gpa', '');
+                }
+
+                const dateOfBirthInput = document.getElementById('date_of_birth');
+                const dateOfBirth = dateOfBirthInput.getAttribute('data-value') || dateOfBirthInput.value;
+                if (dateOfBirth) {
+                    const age = validateAge(dateOfBirth);
+                    if (age < 16 || age > 22) {
+                        errors.push('Applicant must be between 16 and 22 years old');
+                        showFieldError('date_of_birth', '');
+                    }
+                }
+
+                const essayText = document.getElementById('essay').value.trim();
+                if (!essayText) {
+                    errors.push('Essay is required');
+                    showFieldError('essay', '');
+                } else {
+                    const words = essayText.split(/\s+/).filter(word => word.length > 0);
+                    if (words.length > 500) {
+                        errors.push('Essay must be 500 words or less (currently ' + words.length + ' words)');
+                        showFieldError('essay', '');
+                    }
+                }
+
+                const yearsPlaying = document.getElementById('years_playing').value;
+                if (yearsPlaying && (parseInt(yearsPlaying) < 1 || parseInt(yearsPlaying) > 20)) {
+                    errors.push('Years playing hockey must be between 1 and 20');
+                    showFieldError('years_playing', '');
+                }
+
+                return errors;
+            }
+
+            // --- Custom Form Submission with AJAX ---
+            const applicationForm = document.querySelector('form');
+            const submitButton = applicationForm.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent;
+            
+            applicationForm.addEventListener('submit', function(e) {
+                // Hide previous error messages
+                hideErrorMessage();
+                
+                // Validate form
+                const errors = validateForm();
+                
+                if (errors.length > 0) {
+                    e.preventDefault(); // Prevent submission if there are errors
+                    showErrorMessage(errors);
+                    return;
+                }
+                
+                // Fix date format for submission
+                const dateInput = document.getElementById('date_of_birth');
+                const dateValue = dateInput.getAttribute('data-value');
+                if (dateValue) {
+                    dateInput.value = dateValue;
+                }
+                
+                // Prevent default submission to handle it manually
+                e.preventDefault();
+
+                // Change button state for user feedback
+                submitButton.textContent = 'Submitting Application...';
+                submitButton.disabled = true;
+
+                // Collect form data
+                const formData = new FormData(applicationForm);
+
+                // Submit to Formspree first
+                fetch('https://formspree.io/f/xzdggnoa', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Only send confirmation email after successful Formspree submission
+                        const scholarshipData = {
+                            first_name: formData.get('first_name'),
+                            last_name: formData.get('last_name'),
+                            email: formData.get('email')
+                        };
+
+                        fetch('/.netlify/functions/submit-scholarship', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(scholarshipData)
+                        }).catch(error => {
+                            console.error('Error sending confirmation email:', error);
+                        });
+
+                        // Redirect to thank you page
+                        window.location.href = 'https://noahlatimer.ca/thank-you.html?form=scholarship';
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error submitting form:', error);
+                    submitButton.textContent = 'Submit Application';
+                    submitButton.disabled = false;
+                    showErrorMessage(['There was an error submitting your application. Please try again.']);
+                });
+            });
+            
+            
+
+            // --- Word Counter for Essay ---
+            const essayTextarea = document.getElementById('essay');
+            const wordCountDisplay = document.getElementById('word-count');
+
+            essayTextarea.addEventListener('input', function() {
+                const text = this.value.trim();
+                const words = text ? text.split(/\s+/).filter(word => word.length > 0) : [];
+                const wordCount = words.length;
+                wordCountDisplay.textContent = wordCount;
+
+                // Highlight if over 500 words
+                if (wordCount > 500) {
+                    wordCountDisplay.classList.add('text-red-400', 'font-bold');
+                } else {
+                    wordCountDisplay.classList.remove('text-red-400', 'font-bold');
+                }
+            });
+
+            // --- Real-time field validation (clear errors as user types) ---
+            const allFields = document.querySelectorAll('input, textarea, select');
+            allFields.forEach(field => {
+                field.addEventListener('input', function() {
+                    if (this.classList.contains('border-red-500')) {
+                        clearFieldError(this.id);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

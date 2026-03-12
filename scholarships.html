@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Laty's Foundation - Scholarships</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <link rel="icon" href="assets/main.png" type="image/png" />
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+        }
+
+        .nav-link-active {
+            color: #c8102e;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #c8102e;
+        }
+
+        /* Target specific green elements that might be causing the vertical bar */
+        .bg-green-600 {
+            display: none !important;
+        }
+
+        /* Hide any notification elements that might be mispositioned */
+        #notification {
+            display: none !important;
+        }
+
+        #success-message {
+            display: none !important;
+        }
+
+        /* Ensure no green elements appear on the left side */
+        #notification.fixed.bottom-6.left-6 {
+            display: none !important;
+        }
+
+        /* Hide any potential green highlights or borders */
+        [class*="green"] {
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <!-- Header -->
+    <header id="navbar"
+        class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0"><a href="index.html" class="flex items-center space-x-2"><img
+                            class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a></div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our
+                            Story</a>
+                        <a href="about.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About
+                            Us</a>
+                        <a href="scholarships.html"
+                            class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our
+                    Story</a>
+                <a href="about.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About
+                    Us</a>
+                <a href="scholarships.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Scholarships Section -->
+        <section id="scholarships" class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-white uppercase">Scholarship <span
+                            class="text-[#c8102e]">Program</span></h1>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-300">Investing in the next generation of leaders,
+                        on and off the ice.</p>
+                    <div class="mt-8">
+                        <a href="#recipients"
+                            class="inline-block btn-primary bg-[#c8102e] text-white font-bold py-3 px-6 sm:px-8 rounded-lg uppercase tracking-wider hover:bg-red-700 transition-colors duration-300 shadow-lg">
+                            View Recipients <i class="fas fa-arrow-down ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+
+                <!-- Scholarship Application CTA -->
+                <div class="text-center mb-16">
+                    <div class="bg-[#2a2a2a] border-2 border-[#c8102e] p-8 rounded-lg shadow-xl max-w-2xl mx-auto">
+                        <h2 class="text-3xl font-bold text-white mb-4">Applications Now Open!</h2>
+                        <p class="text-gray-300 mb-6">We are now accepting applications for the Laty's Foundation Scholarship Program. This scholarship supports young athletes who demonstrate excellence both on and off the field.</p>
+                        <a href="scholarship-form.html" class="bg-[#c8102e] text-white font-bold py-4 px-8 rounded-lg text-xl uppercase hover:bg-red-700 transition-colors duration-300 inline-block">
+                            Apply Now <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <p class="text-gray-400 text-sm mt-4">Questions? <a href="contact.html"
+                                class="text-[#c8102e] hover:text-red-400 transition-colors duration-300">Contact us</a>.
+                        </p>
+                    </div>
+                </div>
+
+
+
+                <!-- Terms and Conditions Section -->
+                <div class="max-w-6xl mx-auto bg-[#2a2a2a] p-8 sm:p-12 rounded-lg shadow-xl">
+                    <h2 class="text-3xl font-bold text-[#c8102e] mb-8 text-center">Noah Latimer Scholarship Foundation -
+                        Terms and Conditions</h2>
+
+                    <!-- Introduction -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">1</span>
+                            Introduction
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Welcome to the Noah Latimer Scholarship Foundation (the "Foundation"). By engaging with our
+                            website and participating in our programs, you agree to the following terms and conditions.
+                            These terms govern the Foundation's activities, including donations, scholarship
+                            eligibility, and the use of our website. Please read these Terms and Conditions carefully
+                            before accessing or using our services.
+                        </p>
+                    </div>
+
+                    <!-- Eligibility -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">2</span>
+                            Eligibility for Scholarships
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Scholarship applicants must meet the following criteria to be eligible for consideration:
+                        </p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                            <li>Be born in one of the four Atlantic Canadian provinces (Nova Scotia, New Brunswick,
+                                Prince Edward Island, or Newfoundland and Labrador).</li>
+                            <li>Be between the ages of 16 and 22.</li>
+                            <li>Demonstrate financial need.</li>
+                            <li>Exhibit values that Noah Latimer embodied, such as a positive attitude, respect, hard
+                                work, and humility.</li>
+                            <li>Be enrolled in one of the following programs:
+                                <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                                    <li>Varsity Hockey at Dalhousie University (Halifax, NS)</li>
+                                    <li>The Mount Academy (North Rustico, PEI)</li>
+                                    <li>The Northeast Generals U18 Program (Marlborough, MA, USA)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p class="text-gray-300 leading-relaxed mt-4">
+                            Scholarships will be awarded annually, and successful applicants will receive financial
+                            assistance to support their academic and athletic pursuits.
+                        </p>
+                    </div>
+
+                    <!-- Application Process -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">3</span>
+                            Application Process
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            To apply for a scholarship, eligible candidates must complete the scholarship application
+                            form available on our website. This includes providing personal information, submitting an
+                            essay, and outlining financial need. The essay prompt will require applicants to share their
+                            academic and athletic goals, experiences of overcoming failure, and how they embody the
+                            values of Noah Latimer.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            Applications must be submitted by the deadline specified on our website, and late
+                            submissions may not be considered.
+                        </p>
+                    </div>
+
+                    <!-- Selection Criteria -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">4</span>
+                            Selection Criteria
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            The selection of scholarship recipients is at the sole discretion of the Foundation's Board
+                            of Directors. Applications will be assessed based on:
+                        </p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                            <li>The applicant's adherence to the eligibility criteria.</li>
+                            <li>Their demonstration of Noah's core values.</li>
+                            <li>Financial need.</li>
+                            <li>The quality of their essay and answers provided in the application.</li>
+                        </ul>
+                        <p class="text-gray-300 leading-relaxed mt-4">
+                            The decision of the Board is final, and no appeal or reconsideration requests will be
+                            accepted.
+                        </p>
+                    </div>
+
+                    <!-- Use of Funds -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">5</span>
+                            Use of Funds
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            Scholarship funds awarded to recipients must be used for academic and athletic-related
+                            expenses, including but not limited to:
+                        </p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2 ml-4">
+                            <li>Tuition fees</li>
+                            <li>Athletic training costs</li>
+                            <li>Equipment or resources necessary for academic or athletic success</li>
+                        </ul>
+                        <p class="text-gray-300 leading-relaxed mt-4">
+                            Scholarship funds cannot be used for unrelated personal expenses, and misuse of funds may
+                            result in termination of the scholarship and/or repayment of awarded funds.
+                        </p>
+                    </div>
+
+                    <!-- Privacy -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">6</span>
+                            Privacy and Data Collection
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            The Foundation respects the privacy of all applicants and donors. Personal information
+                            collected through the application process or during donations will be handled in accordance
+                            with Canadian privacy laws. Information will only be used for the purposes of administering
+                            the scholarship and processing donations. We will not share personal data with third parties
+                            unless required by law.
+                        </p>
+                        <p class="text-gray-300 leading-relaxed">
+                            For more information, please refer to our <a href="privacy.html"
+                                class="text-[#c8102e] hover:text-red-400 transition-colors duration-300">Privacy
+                                Policy</a>.
+                        </p>
+                    </div>
+
+                    <!-- No Refunds -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">7</span>
+                            No Refunds Policy
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            All donations made to the Noah Latimer Scholarship Foundation are final and non-refundable.
+                            Under Canadian law, donations are considered irrevocable gifts. Once a donation has been
+                            made, refunds cannot be provided. Donations will be retained by the Foundation to further
+                            its objectives, which include funding scholarships for eligible student-athletes.
+                        </p>
+                    </div>
+
+                    <!-- Amendments -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">8</span>
+                            Amendments to Terms
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            The Foundation reserves the right to modify these Terms and Conditions at any time without
+                            prior notice. It is the responsibility of visitors, applicants, and donors to review the
+                            terms regularly to ensure compliance. Significant changes will be communicated via email or
+                            through notices on our website.
+                        </p>
+                    </div>
+
+                    <!-- Contact Information -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                            <span
+                                class="bg-[#c8102e] text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold mr-3">9</span>
+                            Contact Information
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed mb-4">
+                            For any questions regarding these Terms and Conditions or any other inquiries, please
+                            contact us at:
+                        </p>
+                        <div class="bg-[#1a1a1a] p-6 rounded-lg">
+                            <p class="text-white font-semibold mb-2">Noah Latimer Scholarship Foundation</p>
+                            <p class="text-gray-300 mb-2">
+                                <i class="fas fa-envelope text-[#c8102e] mr-2"></i>
+                                Email: <a href="mailto:Latysfoundation@gmail.com"
+                                    class="text-[#c8102e] hover:text-red-400 transition-colors duration-300">Latysfoundation@gmail.com</a>
+                            </p>
+                            <p class="text-gray-300">
+                                <i class="fas fa-comment text-[#c8102e] mr-2"></i>
+                                <a href="contact.html"
+                                    class="text-[#c8102e] hover:text-red-400 transition-colors duration-300">Fill out
+                                    the Contact Us Form</a>
+                            </p>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed mt-4">
+                            We are here to assist with any questions or concerns regarding scholarships, donations, or
+                            other Foundation-related matters.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Scholarship Recipients Wall (Moved to bottom) -->
+        <section id="recipients" class="py-12 sm:py-20 bg-[#151515]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-white uppercase tracking-wide">Scholarship <span
+                            class="text-[#c8102e]">Recipients</span></h2>
+                    <div class="w-24 h-1 bg-[#c8102e] mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-center">
+                    <!-- Recipient Card: Nathaniel St-Pierre Maltais -->
+                    <div
+                        class="bg-[#2a2a2a] rounded-lg overflow-hidden shadow-lg border border-gray-700 transform hover:-translate-y-2 transition-transform duration-300 max-w-sm mx-auto w-full">
+                        <div class="w-full overflow-hidden bg-gray-800">
+                            <img src="assets/NathanielStPierreMaltais.jpg" alt="Nathaniel St-Pierre Maltais"
+                                class="w-full h-auto object-contain transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <div class="p-4 text-center">
+                            <h3 class="text-lg font-bold text-white mb-1">Nathaniel St-Pierre Maltais</h3>
+                            <p class="text-[#c8102e] font-semibold text-sm mb-2">Mount Academy</p>
+                            <p class="text-gray-400 text-xs">2025-2026 Recipient</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4"><img class="h-12 w-auto" src="assets/main.png"
+                            alt="Laty's Foundation Logo"></a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships
+                        and community support.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a>
+                        </li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our
+                                Story</a></li>
+                        <li><a href="scholarships.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="merch.html" class="hover:text-[#c8102e] transition-colors duration-300">Merch</a>
+                        </li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact
+                                Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy
+                                Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#c8102e]"></i><a
+                                href="mailto:Latysfoundation@gmail.com"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-[#c8102e]"></i><span>(786)
+                                883-5208</span></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-900 py-4">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden')); });
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => { if (link.getAttribute('href') === currentPage) { link.classList.add('nav-link-active'); } });
+        });
+    </script>
+</body>
+
+</html>

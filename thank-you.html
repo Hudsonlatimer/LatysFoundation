@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Thank You - Laty's Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <link rel="icon" href="assets/main.png" type="image/png" />
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #1a1a1a; color: #f1f1f1; }
+        .nav-link-active { color: #c8102e; position: relative; }
+        .nav-link-active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background-color: #c8102e; }
+        .celebration-animation {
+            animation: celebrate 2s ease-in-out;
+        }
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(5deg); }
+            50% { transform: scale(1.05) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header id="navbar" class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0"><a href="index.html" class="flex items-center space-x-2"><img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a></div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our Story</a>
+                        <a href="about.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About Us</a>
+                        <a href="scholarships.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our Story</a>
+                <a href="about.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About Us</a>
+                <a href="scholarships.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Thank You Section -->
+        <section class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <!-- Success Icon -->
+                    <div class="mb-8 celebration-animation">
+                        <div class="inline-flex items-center justify-center w-24 h-24 bg-green-500 rounded-full mb-6">
+                            <i class="fas fa-check text-white text-4xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Thank You Message -->
+                    <div class="mb-12 fade-in">
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6">
+                            Thank You<span class="text-[#c8102e]">!</span>
+                        </h1>
+                        <p class="text-xl sm:text-2xl text-gray-300 mb-8" id="thank-you-message">
+                            Your submission has been successfully received
+                        </p>
+                        <div class="flex items-center justify-center space-x-4 text-[#c8102e]">
+                            <i class="fas fa-star text-2xl"></i>
+                            <i class="fas fa-star text-3xl"></i>
+                            <i class="fas fa-star text-2xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Confirmation Message -->
+                    <div class="bg-[#2a2a2a] rounded-lg p-8 sm:p-12 mb-12 shadow-xl border border-gray-600 fade-in">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6" id="confirmation-title">Submission Confirmed</h2>
+                        <div class="bg-[#1a1a1a] rounded-lg p-6 border border-gray-600">
+                            <div class="flex items-center justify-center mb-4">
+                                <i class="fas fa-envelope text-4xl text-[#c8102e] mr-4"></i>
+                                <div class="text-left">
+                                    <p class="text-white font-bold text-lg">Email Confirmation Sent</p>
+                                    <p class="text-gray-300">We'll be in touch soon!</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 text-sm" id="follow-up-message">
+                                A confirmation email has been sent to your email address. Our team will review your submission and reach out within 5-7 business days.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- What's Next -->
+                    <div class="bg-gradient-to-r from-[#c8102e] to-red-600 rounded-lg p-8 sm:p-12 mb-12 text-white">
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-center" id="next-steps-title">What Happens Next?</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+                            <div class="flex flex-col items-center bg-white bg-opacity-10 rounded-lg p-6">
+                                <i class="fas fa-clipboard-check text-4xl mb-3 text-yellow-300"></i>
+                                <h3 class="font-bold text-lg mb-2 text-center">We Review</h3>
+                                <p class="text-gray-100 text-sm text-center">Our team carefully reviews your submission</p>
+                            </div>
+                            <div class="flex flex-col items-center bg-white bg-opacity-10 rounded-lg p-6">
+                                <i class="fas fa-envelope-open-text text-4xl mb-3 text-blue-300"></i>
+                                <h3 class="font-bold text-lg mb-2 text-center">We Contact You</h3>
+                                <p class="text-gray-100 text-sm text-center">You'll receive an email with next steps</p>
+                            </div>
+                            <div class="flex flex-col items-center bg-white bg-opacity-10 rounded-lg p-6">
+                                <i class="fas fa-handshake text-4xl mb-3 text-green-300"></i>
+                                <h3 class="font-bold text-lg mb-2 text-center">Let's Connect</h3>
+                                <p class="text-gray-100 text-sm text-center">We'll work together on the next steps</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-6 mb-12 fade-in">
+                        <a href="index.html" class="bg-[#c8102e] text-white font-bold py-3 sm:py-4 px-6 sm:px-10 rounded-lg text-base sm:text-lg uppercase hover:bg-red-700 transition-all transform hover:scale-105 duration-300 shadow-lg hover:shadow-xl">
+                            <i class="fas fa-home mr-2"></i>Return Home
+                        </a>
+                        <a href="story.html" class="bg-white text-[#1a1a1a] font-bold py-3 sm:py-4 px-6 sm:px-10 rounded-lg text-base sm:text-lg uppercase hover:bg-gray-200 transition-all transform hover:scale-105 duration-300 shadow-lg hover:shadow-xl">
+                            <i class="fas fa-book mr-2"></i>Our Story
+                        </a>
+                    </div>
+
+                    <!-- Thank You Footer Message -->
+                    <div class="bg-gradient-to-br from-[#c8102e] to-red-800 rounded-lg p-8 shadow-xl text-center fade-in">
+                        <h2 class="text-3xl font-bold text-white mb-4">We Appreciate You</h2>
+                        <p class="text-xl text-gray-100 mb-6">
+                            Thank you for your interest in Laty's Foundation. Together, we're honoring Noah's legacy and empowering young athletes.
+                        </p>
+                        <div class="flex items-center justify-center space-x-2 text-white">
+                            <i class="fas fa-heart text-2xl"></i>
+                            <span class="text-lg font-semibold">Thank you</span>
+                            <i class="fas fa-heart text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4"><img class="h-12 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships and community support.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a></li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our Story</a></li>
+                        <li><a href="scholarships.html" class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="about.html" class="hover:text-[#c8102e] transition-colors duration-300">About Us</a></li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#c8102e]"></i><a href="mailto:Latysfoundation@gmail.com" class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-[#c8102e]"></i><span>(786) 883-5208</span></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-900 py-4"><div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm"><p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p></div></div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden'));
+            });
+
+            // Get URL parameters to customize message
+            const urlParams = new URLSearchParams(window.location.search);
+            const formType = urlParams.get('form');
+
+            // Customize messages based on form type
+            if (formType === 'scholarship') {
+                document.getElementById('thank-you-message').textContent = 'Your scholarship application has been successfully submitted';
+                document.getElementById('confirmation-title').textContent = 'Application Submitted!';
+                document.getElementById('follow-up-message').textContent = 'Our scholarship committee will carefully review your application. You can expect to hear from us within 2-3 weeks regarding the status of your application.';
+                document.getElementById('next-steps-title').textContent = 'Application Review Process';
+            } else if (formType === 'contact') {
+                document.getElementById('thank-you-message').textContent = 'Your message has been successfully sent';
+                document.getElementById('confirmation-title').textContent = 'Message Received!';
+                document.getElementById('follow-up-message').textContent = 'We\'ve received your message and will respond as soon as possible, typically within 24-48 hours.';
+                document.getElementById('next-steps-title').textContent = 'We\'ll Be In Touch';
+            }
+        });
+    </script>
+</body>
+</html>

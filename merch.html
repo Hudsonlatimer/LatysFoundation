@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Fore Laty - Tournament Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <link rel="icon" href="assets/main.png" type="image/png" />
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #1a1a1a 0%, #0a0a0a 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-link-active {
+            color: #c8102e;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #c8102e;
+        }
+
+        .btn-tournament {
+            background: linear-gradient(135deg, #c8102e 0%, #8a0c20 100%);
+            box-shadow: 0 4px 20px rgba(200, 16, 46, 0.4);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-tournament:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(200, 16, 46, 0.6);
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover {
+            border-color: rgba(200, 16, 46, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-12px);
+        }
+
+        .tournament-badge {
+            background: linear-gradient(90deg, #c8102e, #a00e26);
+            letter-spacing: 0.2em;
+        }
+
+        .image-container {
+            overflow: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .product-img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+    <!-- Header & Navigation Bar -->
+    <header id="navbar"
+        class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo">
+                    </a>
+                </div>
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:flex items-center ml-10 space-x-4">
+                    <a href="index.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                    <a href="story.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our
+                        Story</a>
+                    <a href="about.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About
+                        Us</a>
+                    <a href="scholarships.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                    <a href="events.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                    <a href="merch.html"
+                        class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                    <a href="donate.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                    <a href="contact.html"
+                        class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+
+                    <!-- Cart Button Desktop -->
+                    <button onclick="toggleCartDrawer(true)"
+                        class="relative p-2 text-white hover:text-[#c8102e] transition-all ml-4">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span
+                            class="cart-count absolute -top-1 -right-1 bg-[#c8102e] text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden space-x-4">
+                    <button onclick="toggleCartDrawer(true)"
+                        class="relative p-2 text-white hover:text-[#c8102e] transition-all">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span
+                            class="cart-count absolute -top-1 -right-1 bg-[#c8102e] text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                    </button>
+                    <button id="mobile-menu-button" type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our
+                    Story</a>
+                <a href="about.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About
+                    Us</a>
+                <a href="scholarships.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html"
+                    class="mobile-nav-link bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative">
+        <!-- Decoration bits -->
+        <div class="absolute top-20 left-0 w-96 h-96 bg-[#c8102e]/5 rounded-full blur-[120px] -z-10"></div>
+        <div class="absolute bottom-40 right-0 w-96 h-96 bg-[#c8102e]/5 rounded-full blur-[120px] -z-10"></div>
+
+        <section class="pt-16 pb-24 sm:pt-24 sm:pb-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center mb-20">
+                    <h1 class="text-5xl sm:text-7xl font-black text-white uppercase mb-8 tracking-tighter leading-none">
+                        Tournament <br><span class="text-[#c8102e]">Collection</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 font-medium leading-relaxed max-w-2xl mx-auto">Official limited
+                        release merchandise
+                        from the Fore Laty Golf Simulator Tournament. <br><span
+                            class="text-white/50 text-sm italic">Exclusive one-time drop. Once it's gone, it's
+                            gone.</span></p>
+                </div>
+
+                <!-- Product Selection -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 xl:gap-16 max-w-6xl mx-auto">
+                    <!-- Tournament Hat -->
+                    <div class="product-card rounded-[2.5rem] p-4 flex flex-col group">
+                        <div class="image-container relative bg-[#0f0f0f]">
+                            <img src="assets/merch-hat.png" alt="Rope Hat"
+                                class="product-img w-full h-[350px] sm:h-[450px] object-cover rounded-[2rem]">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-10">
+                                <a href="merch-hat.html"
+                                    class="w-full bg-white text-black font-black py-4 rounded-xl uppercase tracking-widest text-xs translate-y-4 group-hover:translate-y-0 transition-transform duration-500 text-center">View
+                                    Details</a>
+                            </div>
+                        </div>
+                        <div class="p-8 pb-10 flex flex-col items-center text-center">
+                            <span class="text-[#c8102e] text-[10px] font-black uppercase tracking-[0.3em] mb-2">Limited
+                                Edition</span>
+                            <h3 class="text-2xl font-black text-white uppercase tracking-tight mb-2">Fore Laty
+                                Rope Hat</h3>
+                            <div class="mb-4">
+                                <span id="hat-stock"
+                                    class="text-[10px] font-black uppercase tracking-widest text-gray-500 bg-white/5 px-3 py-1 rounded-full">
+                                    Checking Stock...
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <span class="text-2xl font-bold text-white">$30 CAD</span>
+                                <button id="btn-laty-hat" onclick="quickAdd('laty-hat')"
+                                    class="btn-tournament px-8 py-3 rounded-full text-white text-[11px] font-black uppercase tracking-widest transition-all">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tournament Polo -->
+                    <div class="product-card rounded-[2.5rem] p-4 flex flex-col group">
+                        <div class="image-container relative bg-[#0f0f0f]">
+                            <img src="assets/merch-shirt.png" alt="Polo"
+                                class="product-img w-full h-[350px] sm:h-[450px] object-cover rounded-[2rem]">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-10">
+                                <a href="merch-shirt.html"
+                                    class="w-full bg-white text-black font-black py-4 rounded-xl uppercase tracking-widest text-xs translate-y-4 group-hover:translate-y-0 transition-transform duration-500 text-center">View
+                                    Details</a>
+                            </div>
+                        </div>
+                        <div class="p-8 pb-10 flex flex-col items-center text-center">
+                            <span class="text-[#c8102e] text-[10px] font-black uppercase tracking-[0.3em] mb-2">Limited
+                                Edition</span>
+                            <h3 class="text-2xl font-black text-white uppercase tracking-tight mb-2">Fore Laty
+                                Polo</h3>
+                            <div class="mb-4">
+                                <span id="shirt-stock"
+                                    class="text-[10px] font-black uppercase tracking-widest text-gray-500 bg-white/5 px-3 py-1 rounded-full">
+                                    Checking Stock...
+                                </span>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <span class="text-2xl font-bold text-white">$30 CAD</span>
+                                <a id="btn-laty-shirt" href="merch-shirt.html"
+                                    class="btn-tournament px-8 py-3 rounded-full text-white text-[11px] font-black uppercase tracking-widest transition-all">Add
+                                    to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Callout -->
+                <div class="mt-32 max-w-5xl mx-auto">
+                    <div class="relative overflow-hidden rounded-[3rem] bg-[#111] border border-white/5 p-12 sm:p-20">
+                        <div
+                            class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#c8102e]/10 to-transparent">
+                        </div>
+                        <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+                            <div class="max-w-xl">
+                                <h2 class="text-4xl font-black text-white uppercase tracking-tighter mb-6">More Than
+                                    Just <br><span class="text-[#c8102e]">Apparel</span></h2>
+                                <p class="text-gray-400 text-lg font-medium leading-relaxed">Proceeds from the Fore Laty
+                                    collection directly fund the Laty's Foundation Scholarships, supporting the next
+                                    generation of athletes.</p>
+                            </div>
+                            <div class="flex-shrink-0 floating">
+                                <img src="assets/main.png" alt="Fore Laty" class="h-40 w-auto opacity-40">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar (Duplicate from previous implementation for consistency) -->
+    <div id="cart-overlay" onclick="toggleCartDrawer(false)"
+        class="fixed inset-0 bg-black/90 backdrop-blur-md z-[60] hidden"></div>
+    <div id="cart-drawer"
+        class="fixed top-0 right-0 h-full w-full sm:w-[480px] bg-[#0a0a0a] shadow-2xl z-[70] transform translate-x-full transition-transform duration-500 flex flex-col border-l border-white/5">
+        <div class="p-8 border-b border-white/5 flex items-center justify-between">
+            <h2 class="text-xl font-black text-white uppercase tracking-widest">Your Cart</h2>
+            <button onclick="toggleCartDrawer(false)" class="text-gray-500 hover:text-white p-2">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div id="cart-drawer-items" class="flex-grow overflow-y-auto px-8"></div>
+        <div class="p-8 border-t border-white/5 space-y-6 bg-[#0f0f0f]">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-400 font-bold uppercase tracking-widest text-xs">Subtotal</span>
+                <span id="cart-drawer-total" class="text-2xl font-black text-white">$0.00</span>
+            </div>
+            <button id="checkout-button" onclick="proceedToCheckout()"
+                class="w-full btn-tournament text-white font-black py-5 rounded-2xl uppercase tracking-[0.2em] text-xs">
+                Secure Checkout
+            </button>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Column 1: Logo & About -->
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4">
+                        <img class="h-12 w-auto" src="assets/main.png" alt="Laty's Foundation Logo">
+                    </a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships
+                        and community support.</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a>
+                        </li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our
+                                Story</a></li>
+                        <li><a href="about.html" class="hover:text-[#c8102e] transition-colors duration-300">About
+                                Us</a></li>
+                        <li><a href="scholarships.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="events.html" class="hover:text-[#c8102e] transition-colors duration-300">Events</a>
+                        </li>
+                        <li><a href="merch.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300 font-bold text-[#c8102e]">Merch</a>
+                        </li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Legal -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact
+                                Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy
+                                Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact & Social -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-[#c8102e]"></i>
+                            <a href="mailto:Latysfoundation@gmail.com"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-[#c8102e]"></i>
+                            <span>(786) 883-5208</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Bar -->
+        <div class="bg-gray-900 py-4">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/cart.js"></script>
+    <script>
+        async function checkStock() {
+            try {
+                const res = await fetch('/inventory');
+                const inventory = await res.json();
+
+                // Check Hat
+                const hatBtn = document.getElementById('btn-laty-hat');
+                const hatStockEl = document.getElementById('hat-stock');
+                const hatStock = inventory['laty-hat'].stock;
+
+                if (hatStock <= 0) {
+                    hatBtn.disabled = true;
+                    hatBtn.textContent = 'Sold Out';
+                    hatBtn.classList.add('opacity-50', 'grayscale', 'pointer-events-none');
+                    hatStockEl.innerHTML = '<span class="text-red-500">Sold Out</span>';
+                } else {
+                    hatStockEl.innerHTML = hatStock + ' In Stock';
+                }
+
+                // Check Shirt (Sold out if all sizes out)
+                const shirtBtn = document.getElementById('btn-laty-shirt');
+                const shirtStockEl = document.getElementById('shirt-stock');
+                const sizes = ['M', 'L', 'XL'];
+                let totalShirtStock = 0;
+                sizes.forEach(s => totalShirtStock += inventory[`laty-shirt-${s}`].stock);
+
+                if (totalShirtStock <= 0) {
+                    shirtBtn.href = "#";
+                    shirtBtn.textContent = 'Sold Out';
+                    shirtBtn.classList.add('opacity-50', 'grayscale', 'pointer-events-none');
+                    shirtStockEl.innerHTML = '<span class="text-red-500">Sold Out</span>';
+                } else {
+                    shirtStockEl.innerHTML = totalShirtStock + ' In Stock';
+                }
+            } catch (e) {
+                console.error('Stock check failed', e);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            checkStock();
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuButton && mobileMenu) {
+                const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden'));
+                });
+            }
+
+            // --- Active Nav Link ---
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === 'merch.html') {
+                    link.classList.add('nav-link-active');
+                    link.classList.add('text-[#c8102e]');
+                }
+            });
+        });
+
+        function quickAdd(id) {
+            if (id === 'laty-hat') {
+                addToCart({
+                    id: 'laty-hat',
+                    name: "Fore Laty Rope Hat",
+                    price: 30,
+                    size: 'OS',
+                    image: 'assets/merch-hat.png'
+                });
+            } else {
+                window.location.href = 'merch-shirt.html';
+            }
+        }
+    </script>
+</body>
+
+</html>

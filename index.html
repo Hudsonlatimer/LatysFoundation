@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDEBPZB3EK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-LDEBPZB3EK');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Noah Latimer Foundation - Honoring a Legacy, Empowering the Future</title>
+    <meta name="description"
+        content="The Noah Latimer Foundation honors the memory of Noah Latimer, who tragically passed in the PEI fire. We support young athletes and continue Hugh Latimer's legacy of community service.">
+    <meta name="keywords"
+        content="Noah Latimer, Noah Latimer death, PEI fire, Hugh Latimer, Latimer Foundation, young athletes, hockey, PEI, Prince Edward Island, foundation, memorial, scholarship">
+    <meta name="author" content="Noah Latimer Foundation">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://noahlatimer.ca/">
+    <meta property="og:title" content="Noah Latimer Foundation - Honoring a Legacy, Empowering the Future">
+    <meta property="og:description"
+        content="The Noah Latimer Foundation honors the memory of Noah Latimer, who tragically passed in the PEI fire. We support young athletes and continue Hugh Latimer's legacy of community service.">
+    <meta property="og:image" content="https://noahlatimer.ca/assets/main.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://noahlatimer.ca/">
+    <meta property="twitter:title" content="Noah Latimer Foundation - Honoring a Legacy, Empowering the Future">
+    <meta property="twitter:description"
+        content="The Noah Latimer Foundation honors the memory of Noah Latimer, who tragically passed in the PEI fire. We support young athletes and continue Hugh Latimer's legacy of community service.">
+    <meta property="twitter:image" content="https://noahlatimer.ca/assets/main.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://noahlatimer.ca/">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Noah Latimer Foundation",
+      "alternateName": "Laty's Foundation",
+      "url": "https://noahlatimer.ca",
+      "logo": "https://noahlatimer.ca/assets/main.png",
+      "description": "The Noah Latimer Foundation honors the memory of Noah Latimer, who tragically passed in the PEI fire. We support young athletes and continue Hugh Latimer's legacy of community service.",
+      "foundingDate": "2025",
+      "founder": {
+        "@type": "Person",
+        "name": "Hugh Latimer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Prince Edward Island",
+        "addressCountry": "CA"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-786-883-5208",
+        "contactType": "customer service",
+        "email": "Latysfoundation@gmail.com"
+      },
+      "sameAs": [
+        "https://noahlatimer.ca"
+      ]
+    }
+    </script>
+
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="assets/main.png" type="image/png" />
+
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+        }
+
+        .nav-link-active {
+            color: #c8102e;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #c8102e;
+        }
+
+        /* Target specific green elements that might be causing the vertical bar */
+        .bg-green-600 {
+            display: none !important;
+        }
+
+        /* Hide any notification elements that might be mispositioned */
+        #notification {
+            display: none !important;
+        }
+
+        #success-message {
+            display: none !important;
+        }
+
+        #notification.fixed.bottom-6.left-6 {
+            display: none !important;
+        }
+
+        /* Hide any potential green highlights or borders */
+        [class*="green"] {
+            background-color: transparent !important;
+        }
+
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('assets/bearcats.jpg') center/cover no-repeat;
+            background-attachment: scroll;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @media (min-width: 768px) {
+            .hero-section {
+                background-attachment: fixed;
+            }
+        }
+
+        /* Enhanced visual effects */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(200, 16, 46, 0.1) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(200, 16, 46, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Improved card shadows and effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(200, 16, 46, 0.2);
+        }
+
+        /* Better button effects */
+        .btn-primary {
+            background: linear-gradient(135deg, #c8102e 0%, #a00e26 100%);
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #a00e26 0%, #8a0c20 100%);
+            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced text effects */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(200, 16, 46, 0.3);
+        }
+
+        /* Better section backgrounds */
+        .section-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+
+        /* Improved form styling */
+        .form-input {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(200, 16, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #c8102e;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+            background: rgba(26, 26, 26, 0.9);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header & Navigation Bar -->
+    <header id="navbar"
+        class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo">
+                    </a>
+                </div>
+                <!-- Desktop Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html"
+                            class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our
+                            Story</a>
+                        <a href="about.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About
+                            Us</a>
+                        <a href="scholarships.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our
+                    Story</a>
+                <a href="about.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About
+                    Us</a>
+                <a href="scholarships.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="hero-section flex items-center justify-center text-center">
+            <div class="hero-content px-4 max-w-4xl mx-auto">
+                <h1
+                    class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold text-white uppercase tracking-wider text-glow mb-3">
+                    Honoring a Legacy.</h1>
+                <h2
+                    class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold text-[#c8102e] uppercase tracking-wider text-glow">
+                    Empowering the Future.</h2>
+                <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-gray-200 leading-relaxed px-4">
+                    Laty's Foundation is dedicated to creating opportunities for young athletes, fostering community
+                    spirit, and celebrating a passion for hockey.
+                </p>
+                <div
+                    class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+                    <a href="donate.html"
+                        class="btn-primary text-white font-bold py-4 px-8 rounded-lg text-base sm:text-lg uppercase touch-manipulation">
+                        Donate Now
+                    </a>
+                    <a href="story.html"
+                        class="bg-white text-[#1a1a1a] font-bold py-4 px-8 rounded-lg text-base sm:text-lg uppercase hover:bg-gray-200 transition-transform transform hover:scale-105 duration-300 touch-manipulation">
+                        Learn Our Story
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Merch Spotlight Section -->
+        <section class="py-20 sm:py-28 overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                    <div class="lg:w-1/2 text-center lg:text-left">
+                        <span class="text-[#c8102e] text-xs font-black uppercase tracking-[0.4em] mb-4 block">New
+                            Release</span>
+                        <h2
+                            class="text-4xl sm:text-6xl font-black text-white uppercase mb-6 tracking-tighter leading-none">
+                            Tournament <br><span class="text-[#c8102e]">Collection</span>
+                        </h2>
+                        <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+                            The official Fore Laty Golf Simulator Tournament drop is here. High-performance polos and
+                            custom rope hats, designed to honor the legacy while giving back to the community.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="merch.html"
+                                class="w-full sm:w-auto bg-[#c8102e] text-white font-black py-4 px-10 rounded-xl uppercase tracking-widest text-xs transition-all hover:scale-105 hover:bg-red-700">
+                                Shop Collection
+                            </a>
+                            <span class="text-white/40 text-[10px] font-bold uppercase tracking-widest">
+                                100% of proceeds fund scholarships
+                            </span>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 relative">
+                        <div class="absolute -inset-4 bg-[#c8102e]/10 rounded-[3rem] blur-2xl -z-10"></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-4 pt-8">
+                                <div class="bg-white/5 p-3 rounded-[2rem] border border-white/10 group overflow-hidden">
+                                    <img src="assets/merch-hat.png" alt="Fore Laty Hat"
+                                        class="w-full h-auto rounded-[1.5rem] transition-transform duration-700 group-hover:scale-110">
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-white/5 p-3 rounded-[2rem] border border-white/10 group overflow-hidden">
+                                    <img src="assets/merch-shirt.png" alt="Fore Laty Polo"
+                                        class="w-full h-auto rounded-[1.5rem] transition-transform duration-700 group-hover:scale-110">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Remembering Noah Section -->
+        <section id="remembering-noah" class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-lg overflow-hidden shadow-2xl order-1 md:order-2 max-w-md mx-auto">
+                        <img src="assets/noah1.png" alt="In loving memory of Noah" class="w-full h-auto" loading="lazy">
+                    </div>
+                    <div class="order-2 md:order-1 text-center md:text-left">
+                        <h2 class="text-4xl sm:text-5xl font-extrabold text-white uppercase mb-6">Noah's <span
+                                class="text-[#c8102e]">Life</span></h2>
+                        <div class="space-y-4 text-gray-300 text-lg leading-relaxed">
+                            <p>Noah's greatest joys were his family, friends, sports and most recently attending
+                                University. He grew up in the tight knit communities of Truro and Bedford, Nova Scotia.
+                                His family life and these communities shaped his early years and enabled him to thrive
+                                and become a happy and caring young adult.</p>
+                            <p>Noah was blessed with an infectious personality, natural talents and strong character
+                                that allowed him to form special lifelong bonds with those who had the pleasure of
+                                sharing even a portion of their lives with him. He had an uncanny ability to put people
+                                at ease, brighten up any room or situation. He loved coming home or going to friends'
+                                places for meals and would typically announce his arrival by three loud whistles or
+                                shouting 'daddy's home'.</p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="mt-12 text-gray-300 text-lg leading-relaxed space-y-4 max-w-6xl mx-auto text-center md:text-left">
+                    <p>Sports played an important role in Noah’s life, playing hockey, baseball, football, tennis and
+                        golf. Hockey was his passion and he left home at age 15 for school and to play on teams in
+                        Massachusetts, Prince Edward Island, Nova Scotia, and New Brunswick. Diverse life experiences
+                        through travel and sports enabled him to develop important life skills and make so many new and
+                        beloved lifelong friends.</p>
+                    <p>Noah was thrilled and proud to be studying at Dalhousie University where he was entering his
+                        second year in the Bachelor of Commerce program. His studies benefitted greatly from the
+                        encouragement of his girlfriend Emily, many close friends and classmates. Noah was thriving and
+                        living his best life in his final days.</p>
+                    <p>Noah is survived by his parents, Hugh Andrew and Melanie (Baumgardner), twin sister Grace, older
+                        sister Rachel, and younger brother Hudson. He was predeceased by his maternal grandparents, and
+                        is survived by his grandparents Elizabeth and David Latimer, many loving aunts, uncles and
+                        cousins.</p>
+                    <p>We are humbled and grateful for all those who helped guide Noah on his journey and for the
+                        outpouring of compassion, love, and support from the community, particularly from Noah's friends
+                        and their families. Noah has departed much too soon and will be greatly missed by those who love
+                        him and the many people he touched throughout his life.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Our Mission Section -->
+        <section id="mission" class="py-20 sm:py-28 section-bg">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="text-center md:text-left">
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Keeping the <span
+                                class="text-[#c8102e]">Legacy</span> Alive</h2>
+                        <p class="text-gray-300 mb-6 leading-relaxed text-lg">
+                            Laty's Foundation is built on a foundation of passion, community, and the love of hockey. We
+                            are dedicated to supporting young athletes by providing financial assistance, fostering
+                            development, and ensuring the spirit of the game thrives for generations to come.
+                        </p>
+                        <a href="story.html"
+                            class="bg-white text-[#1a1a1a] font-bold py-3 px-8 rounded-lg text-lg uppercase hover:bg-gray-200 transition-transform transform hover:scale-105 duration-300 inline-block">
+                            Discover Our Story
+                        </a>
+                    </div>
+                    <div class="rounded-lg overflow-hidden shadow-2xl">
+                        <img src="assets/laps4laty.jpg" alt="Team huddle" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Get Involved Section -->
+        <section id="get-involved" class="py-20 sm:py-28 section-bg">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl sm:text-5xl font-extrabold text-white uppercase">Become Part of the <span
+                            class="text-[#c8102e]">Legacy</span></h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-300">Your support is vital to our mission. Here's
+                        how you can make a difference.</p>
+                </div>
+                <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: Donate -->
+                    <div
+                        class="bg-[#1a1a1a] rounded-lg shadow-xl overflow-hidden flex flex-col card-hover border border-gray-700">
+                        <div class="p-8 flex-grow">
+                            <div class="text-4xl text-[#c8102e] mb-4"><i class="fas fa-hand-holding-heart"></i></div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Donate</h3>
+                            <p class="text-gray-400">Make a direct impact with a financial contribution. Every dollar
+                                helps fund our scholarship programs and community initiatives.</p>
+                        </div>
+                        <a href="donate.html"
+                            class="block btn-primary text-white text-center font-bold py-3 sm:py-4 uppercase text-sm sm:text-base">Give
+                            Today</a>
+                    </div>
+                    <!-- Card 2: Shop -->
+                    <div
+                        class="bg-[#1a1a1a] rounded-lg shadow-xl overflow-hidden flex flex-col card-hover border border-gray-700">
+                        <div class="p-8 flex-grow">
+                            <div class="text-4xl text-[#c8102e] mb-4"><i class="fas fa-shopping-cart"></i></div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Shop Merch</h3>
+                            <p class="text-gray-400">Show your support by purchasing official Laty's Foundation
+                                merchandise. All proceeds go directly to our cause.</p>
+                        </div>
+                        <a href="merch.html"
+                            class="block btn-primary text-white text-center font-bold py-3 sm:py-4 uppercase text-sm sm:text-base">Visit
+                            Merch</a>
+                    </div>
+                    <!-- Card 3: Get in Touch -->
+                    <div
+                        class="bg-[#1a1a1a] rounded-lg shadow-xl overflow-hidden flex flex-col card-hover border border-gray-700">
+                        <div class="p-8 flex-grow">
+                            <div class="text-4xl text-[#c8102e] mb-4"><i class="fas fa-hands-helping"></i></div>
+                            <h3 class="text-2xl font-bold text-white mb-3">Get Involved</h3>
+                            <p class="text-gray-400">Have questions about volunteering, partnerships, or events? We'd
+                                love to connect with you.</p>
+                        </div>
+                        <a href="contact.html"
+                            class="block btn-primary text-white text-center font-bold py-3 sm:py-4 uppercase text-sm sm:text-base">Contact
+                            Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Column 1: Logo & About -->
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4">
+                        <img class="h-12 w-auto" src="assets/main.png" alt="Laty's Foundation Logo">
+                    </a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships
+                        and community support.</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a>
+                        </li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our
+                                Story</a></li>
+                        <li><a href="about.html" class="hover:text-[#c8102e] transition-colors duration-300">About
+                                Us</a></li>
+                        <li><a href="scholarships.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="events.html" class="hover:text-[#c8102e] transition-colors duration-300">Events</a>
+                        </li>
+                        <li><a href="merch.html" class="hover:text-[#c8102e] transition-colors duration-300">Merch</a>
+                        </li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Legal -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact
+                                Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy
+                                Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact & Social -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-[#c8102e]"></i>
+                            <a href="mailto:Latysfoundation@gmail.com"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-[#c8102e]"></i>
+                            <span>(786) 883-5208</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Bar -->
+        <div class="bg-gray-900 py-4">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden'));
+            });
+
+            // --- Active Nav Link ---
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('nav-link-active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

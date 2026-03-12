@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>About Hugh Latimer & Noah Latimer Foundation | PEI Community Leader</title>
+    <meta name="description" content="Learn about Hugh Latimer, founder of the Noah Latimer Foundation, and our mission to honor Noah's memory while supporting young athletes in PEI and beyond.">
+    <meta name="keywords" content="Hugh Latimer, Noah Latimer Foundation, PEI community leader, Hugh Latimer biography, Latimer family, Prince Edward Island, foundation founder, community service">
+    <meta name="author" content="Noah Latimer Foundation">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://noahlatimer.ca/about.html">
+    <meta property="og:title" content="About Hugh Latimer & Noah Latimer Foundation">
+    <meta property="og:description" content="Learn about Hugh Latimer, founder of the Noah Latimer Foundation, and our mission to honor Noah's memory while supporting young athletes in PEI and beyond.">
+    <meta property="og:image" content="https://noahlatimer.ca/assets/main.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://noahlatimer.ca/about.html">
+    <meta property="twitter:title" content="About Hugh Latimer & Noah Latimer Foundation">
+    <meta property="twitter:description" content="Learn about Hugh Latimer, founder of the Noah Latimer Foundation, and our mission to honor Noah's memory while supporting young athletes in PEI and beyond.">
+    <meta property="twitter:image" content="https://noahlatimer.ca/assets/main.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://noahlatimer.ca/about.html">
+    <link rel="icon" type="image/x-icon" href="assets/main.png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #1a1a1a; color: #f1f1f1; }
+        .nav-link-active { color: #c8102e; position: relative; }
+        .nav-link-active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background-color: #c8102e; }
+        
+        /* Target specific green elements that might be causing the vertical bar */
+        .bg-green-600 {
+            display: none !important;
+        }
+        
+        /* Hide any notification elements that might be mispositioned */
+        #notification {
+            display: none !important;
+        }
+        
+        /* Hide any success message elements that might be mispositioned */
+        #success-message {
+            display: none !important;
+        }
+        
+        /* Hide any fixed positioned elements that might be causing issues */
+        .fixed.bottom-6.left-6 {
+            display: none !important;
+        }
+        
+        /* Hide any green colored elements */
+        [class*="green"] {
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+<body class="bg-[#1a1a1a] text-white">
+    <!-- Header -->
+    <header class="bg-[#1a1a1a] border-b border-gray-800 sticky top-0 z-40">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0"><a href="index.html" class="flex items-center space-x-2"><img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a></div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our Story</a>
+                        <a href="about.html" class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About Us</a>
+                        <a href="scholarships.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our Story</a>
+                <a href="about.html" class="mobile-nav-link text-white block px-3 py-2 rounded-md text-base font-medium bg-[#c8102e]">About Us</a>
+                <a href="scholarships.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="py-20 sm:py-28 bg-gradient-to-br from-[#0a0a0a] to-[#1a1a1a]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-white uppercase mb-6">About <span class="text-[#c8102e]">Us</span></h1>
+                <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-300">Meet the dedicated board members who guide Laty's Foundation in supporting young hockey players and honoring Noah's legacy.</p>
+            </div>
+        </section>
+
+        <!-- Board Members Section -->
+        <section class="py-12 sm:py-20 bg-[#1a1a1a]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 sm:mb-16">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4">Board of Directors</h2>
+                    <p class="text-base sm:text-lg text-gray-400 max-w-3xl mx-auto px-4">Our passionate board members bring diverse expertise and unwavering commitment to supporting young athletes and preserving Noah's legacy.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- President -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="hudsonlatimer.jpg" alt="Hudson Latimer" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover" loading="lazy">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-crown text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Hudson Latimer</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">President</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Provides overall leadership to the board, ensures the foundation's mission is being carried out, chairs meetings, and serves as the primary spokesperson and representative of the organization.</p>
+                    </div>
+
+                    <!-- Vice-President -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="mattrorabeck.jpg" alt="Matt Rorabeck" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover" loading="lazy">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-tie text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Matt Rorabeck</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Vice-President</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Supports the President and assumes their duties when absent. Helps with strategic planning and coordination of foundation activities.</p>
+                    </div>
+
+                    <!-- Secretary -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="https://via.placeholder.com/80x80/c8102e/ffffff?text=RL" alt="Rachel Latimer" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-file-alt text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Rachel Latimer</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Secretary</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Keeps official records of the organization including meeting minutes, bylaws, and board resolutions. Ensures compliance with filing requirements and maintains accurate documentation.</p>
+                    </div>
+
+                    <!-- Treasurer -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="liamwalsh.jpg" alt="Liam Walsh" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-calculator text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Liam Walsh</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Treasurer</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Oversees the financial management of the foundation. Prepares financial reports, monitors budgets, and works with the board to ensure responsible use of funds.</p>
+                    </div>
+
+                    <!-- Director of Communications -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="gracelatimer.PNG" alt="Grace Latimer" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-bullhorn text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Grace Latimer</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Director of Communications / Social Media</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Manages the foundation's public image and social media presence. Ensures regular updates, shares stories, and builds community engagement.</p>
+                    </div>
+
+                    <!-- Scholarship Committee Chair -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="https://images.squarespace-cdn.com/content/v1/58c9644003596e8c8ddc72f5/1559313753631-STYZSJ2PISS7XL33ZVLK/Mitton_Heatshot_1_%28NoBackground%29.png?format=1000w " alt="Andrew Mitton" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Andrew Mitton</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Scholarship Committee Chair</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Leads the scholarship selection process, oversees application review, and ensures awards are distributed fairly and transparently.</p>
+                    </div>
+
+                    <!-- Director of Fundraising -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="gregshannon.jpg" alt="Greg Shannon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-hand-holding-heart text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Greg Shannon</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Director of Fundraising and Development</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Develops fundraising strategies, builds relationships with donors, and oversees campaigns to secure resources for the foundation's programs.</p>
+                    </div>
+
+                    <!-- Director-at-Large -->
+                    <div class="bg-[#1a1a1a] rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-[#c8102e] transition-colors duration-300">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center mb-4">
+                            <div class="relative mb-3 sm:mb-0 sm:mr-4 flex-shrink-0">
+                                <img src="noahbrunt.jpg" alt="Noah Brunt" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#c8102e] object-cover">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#c8102e] rounded-full flex items-center justify-center">
+                                    <i class="fas fa-balance-scale text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <h3 class="text-lg sm:text-xl font-bold text-white mb-1">Noah Brunt</h3>
+                                <p class="text-[#c8102e] font-semibold text-sm sm:text-base">Director-at-Large / Governance</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">Provides broad support to the board, participates in decision-making, and ensures strong governance practices. Acts as a flexible role to assist with projects as needed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Statement Section -->
+        <section class="py-12 sm:py-20 bg-[#1a1a1a]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-6 sm:mb-8">Our Commitment</h2>
+                    <div class="max-w-4xl mx-auto">
+                        <p class="text-base sm:text-lg text-gray-300 mb-4 sm:mb-6 leading-relaxed px-4">
+                            Our board of directors is united by a shared commitment to honor Noah's legacy through supporting young hockey players. Each member brings unique expertise and unwavering dedication to ensuring that financial barriers never prevent talented athletes from pursuing their dreams.
+                        </p>
+                        <p class="text-base sm:text-lg text-gray-300 leading-relaxed px-4">
+                            Together, we work tirelessly to build a stronger, more connected community where young athletes can thrive both on and off the ice, carrying forward the values of sportsmanship, respect, and determination that Noah embodied.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a1a1a] border-t border-gray-800 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Foundation Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <img src="assets/main.png" alt="Laty's Foundation" class="h-8 w-auto">
+                        <span class="ml-3 text-xl font-bold text-white">Laty's Foundation</span>
+                    </div>
+                    <p class="text-gray-400 mb-4 max-w-md">
+                        Supporting young hockey players and honoring Noah's legacy through scholarships, community engagement, and the love of the game.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-x-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a></li>
+                        <li><a href="story.html" class="text-gray-400 hover:text-white transition-colors duration-300">Our Story</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition-colors duration-300">About Us</a></li>
+                        <li><a href="scholarships.html" class="text-gray-400 hover:text-white transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="events.html" class="text-gray-400 hover:text-white transition-colors duration-300">Events</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2 text-[#c8102e]"></i>
+                            <a href="mailto:Latysfoundation@gmail.com" class="hover:text-white transition-colors duration-300">Latysfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2 text-[#c8102e]"></i>
+                            <span>(786) 883-5208</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2026 Laty's Foundation. All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="privacy.html" class="text-gray-400 hover:text-white text-sm transition-colors duration-300">Privacy Policy</a>
+                    <a href="terms.html" class="text-gray-400 hover:text-white text-sm transition-colors duration-300">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden')); });
+
+            // --- Active Nav Link ---
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => { if (link.getAttribute('href') === 'about.html') { link.classList.add('nav-link-active'); } });
+        });
+    </script>
+</body>
+</html>

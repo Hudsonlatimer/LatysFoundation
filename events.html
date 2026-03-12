@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LDEBPZB3EK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LDEBPZB3EK');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Laty's Foundation - Events</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <link rel="icon" href="assets/main.png" type="image/png" />
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+        }
+
+        .nav-link-active {
+            color: #c8102e;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #c8102e;
+        }
+
+        /* Target specific green elements that might be causing the vertical bar */
+        .bg-green-600 {
+            display: none !important;
+        }
+
+        /* Hide any notification elements that might be mispositioned */
+        #notification {
+            display: none !important;
+        }
+
+        #success-message {
+            display: none !important;
+        }
+
+        /* Ensure no green elements appear on the left side */
+        #notification.fixed.bottom-6.left-6 {
+            display: none !important;
+        }
+
+        /* Hide any potential green highlights or borders */
+        [class*="green"] {
+            background-color: transparent !important;
+        }
+
+
+        .event-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Header & Navigation Bar -->
+    <header id="navbar"
+        class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo">
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our
+                            Story</a>
+                        <a href="about.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About
+                            Us</a>
+                        <a href="scholarships.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html"
+                            class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our
+                    Story</a>
+                <a href="scholarships.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Events Hero Section -->
+        <section id="events-hero" class="py-12 sm:py-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-white uppercase">Foundation <span
+                            class="text-[#c8102e]">Events</span></h1>
+                    <p class="mt-3 max-w-2xl mx-auto text-base text-gray-300">Join us in celebrating Noah's legacy and
+                        supporting young athletes through our community events and fundraising activities.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events Section -->
+        <section id="upcoming-events" class="py-20 sm:py-28 bg-[#2a2a2a]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Upcoming <span
+                            class="text-[#c8102e]">Events</span></h2>
+                    <p class="text-gray-300 text-lg">Stay connected with our community and help us make a difference</p>
+                </div>
+
+                <div class="max-w-5xl mx-auto">
+                    <!-- Placeholder for upcoming events -->
+                    <div class="text-center py-12">
+                        <i class="fas fa-calendar-alt text-6xl text-gray-700 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">New Events Coming Soon!</h3>
+                        <p class="text-gray-400">Stay tuned for exciting upcoming fundraising events.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Past Events Section -->
+        <section id="past-events" class="py-20 sm:py-28">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Past <span
+                            class="text-[#c8102e]">Events</span></h2>
+                    <p class="text-gray-300 text-lg">Celebrating our community's success and impact</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Past Event: Fore Laty -->
+                    <div class="bg-[#2a2a2a] rounded-lg shadow-xl overflow-hidden">
+                        <div class="h-48 bg-black/30 flex items-center justify-center">
+                            <img src="assets/forelaty-event.jpg" alt="Fore Laty Golf Simulator Tournament"
+                                class="w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-golf-ball text-[#c8102e] text-2xl mr-3"></i>
+                                <h3 class="text-xl font-bold text-white">Fore Laty</h3>
+                            </div>
+                            <p class="text-gray-300 mb-4">Our inaugural Golf Simulator Tournament! A 4-man scramble
+                                tournament with prizes, contests, and merch. All proceeds supported the Laty's
+                                Foundation scholarship program.</p>
+                            <div class="flex items-center justify-between text-sm text-gray-400">
+                                <span><i class="fas fa-calendar mr-2"></i>Feb 28, 2026</span>
+                                <span><i class="fas fa-map-marker-alt mr-2"></i>Better Golf, Dartmouth</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Past Event: Laps for Laty -->
+                    <div class="bg-[#2a2a2a] rounded-lg shadow-xl overflow-hidden">
+                        <div class="h-48 bg-gradient-to-br from-[#c8102e] to-red-800 flex items-center justify-center">
+                            <img src="assets/laps4laty.jpg" alt="Laps for Laty event at Halifax Oval"
+                                class="w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="p-8">
+                            <div class="flex items-center mb-4">
+                                <i class="fas fa-running text-[#c8102e] text-2xl mr-3"></i>
+                                <h3 class="text-xl font-bold text-white">Laps for Laty</h3>
+                            </div>
+                            <p class="text-gray-300 mb-4">A community walk/run event around the Halifax Oval to raise
+                                money for the foundation. This event brought together friends, family, and community
+                                members to honor Noah's memory and support young athletes.</p>
+                            <div class="flex items-center justify-between text-sm text-gray-400">
+                                <span><i class="fas fa-calendar mr-2"></i>July 13, 2025</span>
+                                <span><i class="fas fa-map-marker-alt mr-2"></i>Halifax Oval</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Event Information Section -->
+        <section id="event-info" class="py-20 sm:py-28 bg-[#2a2a2a]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mb-8">Get <span
+                            class="text-[#c8102e]">Involved</span></h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-[#1a1a1a] p-6 rounded-lg">
+                            <i class="fas fa-calendar-plus text-[#c8102e] text-4xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-white mb-3">Register for Events</h3>
+                            <p class="text-gray-300">Join our upcoming events and help us support young athletes in our
+                                community.</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-6 rounded-lg">
+                            <i class="fas fa-hand-holding-heart text-[#c8102e] text-4xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-white mb-3">Volunteer</h3>
+                            <p class="text-gray-300">Help us organize and run events. Your time and energy make a real
+                                difference.</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-6 rounded-lg">
+                            <i class="fas fa-bullhorn text-[#c8102e] text-4xl mb-4"></i>
+                            <h3 class="text-xl font-bold text-white mb-3">Spread the Word</h3>
+                            <p class="text-gray-300">Share our events with friends and family to help us reach more
+                                people.</p>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                        <a href="contact.html"
+                            class="bg-[#c8102e] text-white font-bold py-4 px-8 rounded-lg text-lg uppercase hover:bg-red-700 transition-transform transform hover:scale-105 duration-300 inline-block">
+                            Contact Us About Events
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4"><img class="h-12 w-auto" src="assets/main.png"
+                            alt="Laty's Foundation Logo"></a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships
+                        and community support.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a>
+                        </li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our
+                                Story</a></li>
+                        <li><a href="scholarships.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="events.html" class="hover:text-[#c8102e] transition-colors duration-300">Events</a>
+                        </li>
+                        <li><a href="merch.html" class="hover:text-[#c8102e] transition-colors duration-300">Merch</a>
+                        </li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact
+                                Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy
+                                Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#c8102e]"></i><a
+                                href="mailto:Latysfoundation@gmail.com"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-[#c8102e]"></i><span>(786)
+                                883-5208</span></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-900 py-4">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Mobile Menu JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden'));
+            });
+
+            // --- Close mobile menu when clicking on a link ---
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcons[0].classList.remove('hidden');
+                    mobileMenuIcons[1].classList.add('hidden');
+                });
+            });
+
+            // --- Close mobile menu when clicking outside ---
+            document.addEventListener('click', (e) => {
+                if (!mobileMenuButton.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuIcons[0].classList.remove('hidden');
+                    mobileMenuIcons[1].classList.add('hidden');
+                }
+            });
+
+            // --- Navbar scroll effect ---
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-opacity-95');
+                } else {
+                    navbar.classList.remove('bg-opacity-95');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

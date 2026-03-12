@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Laty's Foundation - Donate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <link rel="icon" href="assets/main.png" type="image/png" />
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+        }
+
+        .nav-link-active {
+            color: #c8102e;
+            position: relative;
+        }
+
+        .nav-link-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #c8102e;
+        }
+
+        /* Enhanced visual effects */
+        .section-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(200, 16, 46, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #c8102e 0%, #a00e26 100%);
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #a00e26 0%, #8a0c20 100%);
+            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .form-input {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(200, 16, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #c8102e;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+            background: rgba(26, 26, 26, 0.9);
+        }
+
+        .donation-amount-btn.selected {
+            background-color: #c8102e;
+            color: white;
+            border-color: #c8102e;
+        }
+
+        .stripe-element {
+            background-color: #2a2a2a;
+            border: 2px solid #374151;
+            border-radius: 8px;
+            padding: 12px;
+            color: #f1f1f1;
+            font-size: 16px;
+        }
+
+        .stripe-element:focus {
+            border-color: #c8102e;
+            outline: none;
+        }
+
+        .payment-button {
+            background: linear-gradient(135deg, #c8102e 0%, #a00e26 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            padding: 16px 32px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.4);
+        }
+
+        .payment-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.6);
+        }
+
+        .payment-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            background-color: #ef4444;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #10b981;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <!-- Header -->
+    <header id="navbar"
+        class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0"><a href="index.html" class="flex items-center space-x-2"><img
+                            class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a></div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our
+                            Story</a>
+                        <a href="about.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About
+                            Us</a>
+                        <a href="scholarships.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html"
+                            class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html"
+                            class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our
+                    Story</a>
+                <a href="about.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About
+                    Us</a>
+                <a href="scholarships.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="events.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html"
+                    class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Donate Section -->
+        <section id="donate" class="py-20 sm:py-28 section-bg">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Column: Image -->
+                    <div class="rounded-lg overflow-hidden shadow-2xl">
+                        <img src="assets/donate.jpg" alt="Community and teamwork" class="w-full h-full object-cover"
+                            loading="lazy">
+                    </div>
+
+                    <!-- Right Column: Donation Form -->
+                    <div class="bg-[#2a2a2a] p-8 sm:p-12 rounded-lg shadow-xl card-hover border border-gray-700">
+                        <h1 class="text-4xl sm:text-5xl font-extrabold text-white uppercase">Support Our <span
+                                class="text-[#c8102e]">Mission</span></h1>
+                        <p class="mt-4 text-lg text-gray-300">Your generous donation empowers young athletes to chase
+                            their dreams. Every contribution, big or small, makes a significant impact on our community.
+                        </p>
+
+                        <form id="payment-form" class="mt-10">
+                            <!-- Donation Amount -->
+                            <div class="mb-8">
+                                <h3 class="text-xl font-bold text-white mb-4">Choose an Amount</h3>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                                    <button type="button"
+                                        class="donation-amount-btn border-2 border-gray-500 text-gray-200 font-bold py-3 sm:py-4 px-2 rounded-lg text-base sm:text-lg hover:border-[#c8102e] transition duration-300"
+                                        data-amount="25">$25</button>
+                                    <button type="button"
+                                        class="donation-amount-btn border-2 border-gray-500 text-gray-200 font-bold py-3 sm:py-4 px-2 rounded-lg text-base sm:text-lg hover:border-[#c8102e] transition duration-300"
+                                        data-amount="50">$50</button>
+                                    <button type="button"
+                                        class="donation-amount-btn border-2 border-gray-500 text-gray-200 font-bold py-3 sm:py-4 px-2 rounded-lg text-base sm:text-lg hover:border-[#c8102e] transition duration-300"
+                                        data-amount="100">$100</button>
+                                    <button type="button"
+                                        class="donation-amount-btn border-2 border-gray-500 text-gray-200 font-bold py-3 sm:py-4 px-2 rounded-lg text-base sm:text-lg hover:border-[#c8102e] transition duration-300"
+                                        data-amount="250">$250</button>
+                                    <button type="button"
+                                        class="donation-amount-btn border-2 border-gray-500 text-gray-200 font-bold py-3 sm:py-4 px-2 rounded-lg text-base sm:text-lg hover:border-[#c8102e] transition duration-300"
+                                        data-amount="500">$500</button>
+                                    <button type="button"
+                                        class="donation-amount-btn border-2 border-gray-500 text-gray-200 font-bold py-3 sm:py-4 px-2 rounded-lg text-base sm:text-lg hover:border-[#c8102e] transition duration-300"
+                                        data-amount="1000">$1000</button>
+                                </div>
+
+                                <div class="mt-6 relative">
+                                    <span
+                                        class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl sm:text-2xl font-bold">$</span>
+                                    <input type="number" id="custom-amount" placeholder="Custom Amount"
+                                        class="w-full bg-[#1a1a1a] border-2 border-gray-500 text-white font-bold py-3 sm:py-4 pl-10 pr-4 rounded-lg text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-[#c8102e] focus:border-[#c8102e]">
+                                </div>
+                            </div>
+
+                            <!-- Personal Information -->
+                            <div class="mb-8">
+                                <h3 class="text-xl font-bold text-white mb-4">Personal Information</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                                        <input type="text" id="first-name"
+                                            class="w-full form-input text-white px-3 py-2 sm:py-3 rounded-lg focus:outline-none text-base"
+                                            required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                                        <input type="text" id="last-name"
+                                            class="w-full form-input text-white px-3 py-2 sm:py-3 rounded-lg focus:outline-none text-base"
+                                            required>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                                    <input type="email" id="email"
+                                        class="w-full form-input text-white px-3 py-2 sm:py-3 rounded-lg focus:outline-none text-base"
+                                        required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-300 mb-2">Message
+                                        (Optional)</label>
+                                    <textarea id="message" rows="3"
+                                        placeholder="Leave a message of support or encouragement..."
+                                        class="w-full form-input text-white px-3 py-2 sm:py-3 rounded-lg focus:outline-none resize-none text-base"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Payment Information -->
+                            <div class="mb-8">
+                                <h3 class="text-xl font-bold text-white mb-4">Payment Information</h3>
+                                <div id="card-element" class="stripe-element">
+                                    <!-- Stripe Elements will create form elements here -->
+                                </div>
+                                <div id="card-errors" role="alert" class="error-message"></div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-button"
+                                class="btn-primary w-full py-3 sm:py-4 px-6 sm:px-10 text-base sm:text-lg" disabled>
+                                <span id="button-text">Donate $0.00</span>
+                                <span id="spinner" class="hidden">
+                                    <i class="fas fa-spinner fa-spin mr-2"></i>Processing...
+                                </span>
+                            </button>
+
+                            <div id="success-message" class="success-message">
+                                <i class="fas fa-check-circle mr-2"></i>
+                                Payment successful! Thank you for your donation.
+                            </div>
+
+                            <!-- Support Message -->
+                            <div class="mt-6 text-center">
+                                <p class="text-gray-400 text-sm">
+                                    Experiencing issues with your donation? Please <a href="contact.html"
+                                        class="text-[#c8102e] hover:text-[#a00e26] underline font-semibold">contact
+                                        us</a> and we'll be happy to assist you.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Column 1: Logo & About -->
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4">
+                        <img class="h-12 w-auto" src="assets/main.png" alt="Laty's Foundation Logo">
+                    </a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships
+                        and community support.</p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a>
+                        </li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our
+                                Story</a></li>
+                        <li><a href="about.html" class="hover:text-[#c8102e] transition-colors duration-300">About
+                                Us</a></li>
+                        <li><a href="scholarships.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="events.html" class="hover:text-[#c8102e] transition-colors duration-300">Events</a>
+                        </li>
+                        <li><a href="merch.html" class="hover:text-[#c8102e] transition-colors duration-300">Merch</a>
+                        </li>
+                        <li><a href="donate.html"
+                                class="hover:text-[#c8102e] transition-colors duration-300 nav-link-active text-[#c8102e]">Donate</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Legal -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact
+                                Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy
+                                Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of
+                                Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact & Social -->
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-[#c8102e]"></i>
+                            <a href="mailto:Latysfoundation@gmail.com"
+                                class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-[#c8102e]"></i>
+                            <span>(786) 883-5208</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer"
+                            class="hover:text-[#c8102e] transition duration-300"><i
+                                class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Bar -->
+        <div class="bg-gray-900 py-4">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+                <p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden'));
+            });
+
+            // Active Nav Link
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('href') === 'donate.html') {
+                    link.classList.add('nav-link-active');
+                }
+            });
+
+
+            const stripe = Stripe('pk_live_51S9tBIRy3eNwXiy3ZsOdmZTxReijwpnZEiVJq6W5migWJp3n8nmIhD5bKHHu1JzXNQowpIpqzHVZQ2KzhiEEHnBg002SC3NQ1G');
+            const elements = stripe.elements();
+
+            // Create card element
+            const cardElement = elements.create('card', {
+                style: {
+                    base: {
+                        fontSize: '16px',
+                        color: '#f1f1f1',
+                        '::placeholder': {
+                            color: '#9ca3af',
+                        },
+                    },
+                },
+            });
+
+            cardElement.mount('#card-element');
+
+            // Donation Amount Logic
+            const amountButtons = document.querySelectorAll('.donation-amount-btn');
+            const customAmountInput = document.getElementById('custom-amount');
+            const submitButton = document.getElementById('submit-button');
+            const buttonText = document.getElementById('button-text');
+
+            amountButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    amountButtons.forEach(btn => btn.classList.remove('selected'));
+                    button.classList.add('selected');
+                    customAmountInput.value = button.dataset.amount;
+                    updateButton();
+                });
+            });
+
+            customAmountInput.addEventListener('input', () => {
+                amountButtons.forEach(btn => btn.classList.remove('selected'));
+                updateButton();
+            });
+
+            function updateButton() {
+                const amount = getDonationAmount();
+                if (amount > 0) {
+                    submitButton.disabled = false;
+                    buttonText.textContent = `Donate $${amount.toFixed(2)}`;
+                } else {
+                    submitButton.disabled = true;
+                    buttonText.textContent = 'Donate $0.00';
+                }
+            }
+
+            function getDonationAmount() {
+                const customAmount = document.getElementById('custom-amount').value;
+                const selectedButton = document.querySelector('.donation-amount-btn.selected');
+
+                if (customAmount && parseFloat(customAmount) > 0) {
+                    return parseFloat(customAmount);
+                } else if (selectedButton) {
+                    return parseFloat(selectedButton.dataset.amount);
+                }
+                return 0;
+            }
+
+            // Handle form submission
+            const form = document.getElementById('payment-form');
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const amount = getDonationAmount();
+                if (amount <= 0) {
+                    showError('Please select or enter a donation amount.');
+                    return;
+                }
+
+                setLoading(true);
+
+                const { error, paymentMethod } = await stripe.createPaymentMethod({
+                    type: 'card',
+                    card: cardElement,
+                    billing_details: {
+                        name: document.getElementById('first-name').value + ' ' + document.getElementById('last-name').value,
+                        email: document.getElementById('email').value,
+                    },
+                });
+
+                if (error) {
+                    showError(error.message);
+                    setLoading(false);
+                } else {
+                    // Send payment to server
+                    try {
+                        const response = await fetch('/process-custom-payment', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                payment_method_id: paymentMethod.id,
+                                amount: Math.round(amount * 100), // Convert to cents
+                                first_name: document.getElementById('first-name').value,
+                                last_name: document.getElementById('last-name').value,
+                                email: document.getElementById('email').value,
+                                message: document.getElementById('message').value,
+                            }),
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            showSuccess();
+                            // Redirect to success page
+                            setTimeout(() => {
+                                const finalAmount = result.amount || amount;
+                                window.location.href = `stripe-success.html?donation_id=${result.donation_id}&amount=${finalAmount}&name=${encodeURIComponent(document.getElementById('first-name').value + ' ' + document.getElementById('last-name').value)}&email=${encodeURIComponent(document.getElementById('email').value)}`;
+                            }, 2000);
+                        } else {
+                            showError(result.error || 'Payment failed. Please try again.');
+                        }
+                    } catch (error) {
+                        showError('Payment processing failed. Please try again.');
+                    }
+
+                    setLoading(false);
+                }
+            });
+
+            function setLoading(loading) {
+                const submitButton = document.getElementById('submit-button');
+                const buttonText = document.getElementById('button-text');
+                const spinner = document.getElementById('spinner');
+
+                submitButton.disabled = loading;
+                if (loading) {
+                    buttonText.classList.add('hidden');
+                    spinner.classList.remove('hidden');
+                } else {
+                    buttonText.classList.remove('hidden');
+                    spinner.classList.add('hidden');
+                }
+            }
+
+            function showError(message) {
+                const errorElement = document.getElementById('card-errors');
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+
+                setTimeout(() => {
+                    errorElement.style.display = 'none';
+                }, 5000);
+            }
+
+            function showSuccess() {
+                const successElement = document.getElementById('success-message');
+                successElement.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

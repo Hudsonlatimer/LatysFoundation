@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Secure Checkout - Fore Laty Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #f1f1f1;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .input-dark {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-dark:focus {
+            border-color: #c8102e;
+            outline: none;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 15px rgba(200, 16, 46, 0.2);
+        }
+
+        .active-city {
+            border-color: #c8102e !important;
+            background: rgba(200, 16, 46, 0.1) !important;
+            color: #c8102e !important;
+            box-shadow: 0 0 20px rgba(200, 16, 46, 0.2);
+        }
+
+        .btn-pay {
+            background: linear-gradient(135deg, #c8102e 0%, #8a0c20 100%);
+            box-shadow: 0 4px 25px rgba(200, 16, 46, 0.4);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-pay:disabled {
+            opacity: 0.5;
+            filter: grayscale(1);
+            cursor: not-allowed;
+        }
+
+        #card-element {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen">
+    <!-- Simple Header -->
+    <header class="py-10">
+        <div class="container mx-auto px-6 flex flex-col items-center">
+            <a href="merch.html" class="mb-8"><img class="h-14 w-auto" src="assets/main.png" alt="Logo"></a>
+            <div class="flex items-center space-x-3 text-gray-500 uppercase font-black tracking-[0.3em] text-[10px]">
+                <a href="merch.html" class="hover:text-white transition-colors">Bag</a>
+                <i class="fas fa-chevron-right text-[8px]"></i>
+                <span class="text-[#c8102e]">Checkout</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 pb-24">
+        <form id="checkout-form" class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+            <!-- Information Column -->
+            <div class="lg:col-span-7 space-y-12">
+                <!-- Shipping Info -->
+                <section>
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 border-b border-white/5 pb-4 gap-4">
+                        <h2 class="text-xl font-black text-white uppercase tracking-widest">
+                            Shipping Details</h2>
+                        <span
+                            class="w-fit text-[10px] font-black uppercase tracking-widest text-[#c8102e] bg-[#c8102e]/10 px-3 py-1 rounded-full border border-[#c8102e]/20">Halifax
+                            Region Only</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Email
+                                Address</label>
+                            <input type="email" id="email" required placeholder="your@email.com"
+                                class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Phone
+                                Number</label>
+                            <input type="tel" id="shipping_phone" required placeholder="(902) 555-0123"
+                                class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium">
+                        </div>
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Full
+                                Name</label>
+                            <input type="text" id="name" required placeholder="John Doe"
+                                class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Street
+                                Address</label>
+                            <input type="text" id="address" required placeholder="850 Main St"
+                                class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Apt /
+                                Suite (Optional)</label>
+                            <input type="text" id="apt" placeholder="Apt 101"
+                                class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium">
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">City
+                                (Delivery Zone)</label>
+                            <input type="hidden" id="city" value="Halifax" required>
+                            <div class="flex flex-wrap gap-3">
+                                <button type="button" onclick="selectCity('Halifax')" id="city-Halifax"
+                                    class="city-btn flex-grow px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest border border-white/5 bg-[#1a1a1a] text-white transition-all hover:border-[#c8102e]/50 active-city">
+                                    Halifax
+                                </button>
+                                <button type="button" onclick="selectCity('Dartmouth')" id="city-Dartmouth"
+                                    class="city-btn flex-grow px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest border border-white/5 bg-[#1a1a1a] text-white transition-all hover:border-[#c8102e]/50">
+                                    Dartmouth
+                                </button>
+                                <button type="button" onclick="selectCity('Bedford')" id="city-Bedford"
+                                    class="city-btn flex-grow px-6 py-4 rounded-2xl text-xs font-black uppercase tracking-widest border border-white/5 bg-[#1a1a1a] text-white transition-all hover:border-[#c8102e]/50">
+                                    Bedford
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label
+                                    class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Province</label>
+                                <input type="text" id="province" value="NS" readonly
+                                    class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium opacity-50 cursor-not-allowed">
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-2">Postal
+                                    Code</label>
+                                <input type="text" id="postal_code" required placeholder="B2V 1G8" maxlength="7"
+                                    class="input-dark w-full px-6 py-4 rounded-2xl text-sm font-medium">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payment Info -->
+                <section>
+                    <h2
+                        class="text-xl font-black text-white uppercase tracking-widest mb-8 border-b border-white/5 pb-4">
+                        Secure Payment</h2>
+                    <div class="space-y-6">
+                        <div id="card-element">
+                            <!-- Stripe Element will be inserted here -->
+                        </div>
+                        <div id="card-errors" role="alert"
+                            class="text-[#c8102e] text-xs font-bold uppercase tracking-widest px-2"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Summary Column -->
+            <div class="lg:col-span-5">
+                <div class="glass-panel rounded-[3rem] p-8 sm:p-12 sticky top-28 shadow-2xl">
+                    <h2 class="text-xl font-black text-white uppercase tracking-widest mb-8">Order Summary</h2>
+
+                    <div id="order-items" class="space-y-6 mb-10 max-h-[400px] overflow-y-auto pr-4 custom-scrollbar">
+                        <!-- Items injected by JS -->
+                    </div>
+
+                    <div class="space-y-4 border-t border-white/5 pt-8 mb-10">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500 font-bold uppercase tracking-widest">Subtotal</span>
+                            <span id="order-subtotal" class="text-white font-black">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500 font-bold uppercase tracking-widest">Shipping</span>
+                            <span class="text-[#c8102e] font-black uppercase tracking-widest text-[10px]">Free for
+                                Tournament</span>
+                        </div>
+                        <div class="flex justify-between text-xl pt-4 border-t border-white/10">
+                            <span class="text-white font-black uppercase tracking-widest text-sm">Total</span>
+                            <span id="order-total" class="text-white font-black">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-button"
+                        class="btn-pay w-full py-6 rounded-[1.5rem] text-white font-black uppercase tracking-[0.2em] text-[11px] flex items-center justify-center space-x-4">
+                        <i class="fas fa-lock"></i>
+                        <span>Confirm Order</span>
+                    </button>
+
+                    <div class="mt-8 flex items-center justify-center space-x-6 grayscale opacity-30">
+                        <i class="fab fa-cc-visa fa-2x"></i>
+                        <i class="fab fa-cc-mastercard fa-2x"></i>
+                    </div>
+
+                    <p
+                        class="mt-8 text-center text-gray-500 text-[9px] font-bold uppercase tracking-[0.2em] leading-loose px-4">
+                        Proceeds from the Fore Laty collection directly fund the Laty's Foundation Scholarships,
+                        supporting the next generation of athletes.
+                    </p>
+
+                    <div class="mt-8 pt-8 border-t border-white/5 text-center">
+                        <p class="text-[9px] font-bold uppercase tracking-widest text-[#c8102e]/60 mb-2">Need help with
+                            your order?</p>
+                        <a href="contact.html"
+                            class="text-[10px] font-black uppercase tracking-widest text-white hover:text-[#c8102e] transition-colors">Contact
+                            Support</a>
+                        <span class="text-gray-600 mx-2">|</span>
+                        <a href="mailto:latysfoundation@gmail.com"
+                            class="text-[10px] font-black uppercase tracking-widest text-white hover:text-[#c8102e] transition-colors">latysfoundation@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script src="assets/cart.js"></script>
+    <script>
+        function selectCity(city) {
+            document.getElementById('city').value = city;
+            document.querySelectorAll('.city-btn').forEach(btn => {
+                btn.classList.toggle('active-city', btn.id === `city-${city}`);
+            });
+        }
+
+        const stripe = Stripe('pk_live_51S9tBIRy3eNwXiy3ZsOdmZTxReijwpnZEiVJq6W5migWJp3n8nmIhD5bKHHu1JzXNQowpIpqzHVZQ2KzhiEEHnBg002SC3NQ1G');
+        const elements = stripe.elements();
+
+        // Custom styling for Stripe Elements
+        const style = {
+            base: {
+                color: '#ffffff',
+                fontFamily: 'Montserrat, sans-serif',
+                fontSmoothing: 'antialiased',
+                fontSize: '16px',
+                '::placeholder': {
+                    color: '#666666'
+                }
+            },
+            invalid: {
+                color: '#c8102e',
+                iconColor: '#c8102e'
+            }
+        };
+
+        const card = elements.create('card', { style: style, hidePostalCode: true });
+        card.mount('#card-element');
+
+        card.on('change', function (event) {
+            const displayError = document.getElementById('card-errors');
+            if (event.error) {
+                displayError.textContent = event.error.message;
+            } else {
+                displayError.textContent = '';
+            }
+        });
+
+        // Load cart summary
+        function loadSummary() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                window.location.href = 'merch.html';
+                return;
+            }
+
+            const container = document.getElementById('order-items');
+            let total = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                return `
+                    <div class="flex items-center space-x-6">
+                        <div class="w-16 h-16 bg-white/5 rounded-2xl overflow-hidden border border-white/5 flex-shrink-0">
+                            <img src="${item.image}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="text-white text-[11px] font-black uppercase tracking-widest">${item.name}</h4>
+                            <p class="text-gray-500 text-[10px] font-bold uppercase mt-1">Size ${item.size} × ${item.quantity}</p>
+                        </div>
+                        <span class="text-white text-xs font-black tracking-widest">${formatCurrency(itemTotal)}</span>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('order-subtotal').textContent = formatCurrency(total);
+            document.getElementById('order-total').textContent = formatCurrency(total);
+        }
+
+        // Handle Payment
+        const form = document.getElementById('checkout-form');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const submitBtn = document.getElementById('submit-button');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Processing...</span>';
+
+            const cart = getCart();
+            const city = document.getElementById('city').value.trim().toLowerCase();
+            const allowedCities = ['halifax', 'dartmouth', 'bedford'];
+
+            if (!allowedCities.some(c => city.includes(c))) {
+                showNotification('Orders are restricted to the Halifax delivery zone only.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i><span>Confirm Order</span>';
+                return;
+            }
+
+            const postal_code = document.getElementById('postal_code').value.trim().toUpperCase();
+
+            // Simple Canadian Postal Code Pattern (A1A 1A1 or A1A1A1)
+            const pcPattern = /^[A-Z][0-9][A-Z]\s?[0-9][A-Z][0-9]$/;
+            if (!pcPattern.test(postal_code)) {
+                showNotification('Please enter a valid postal code (e.g., B2V 1G8)');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i><span>Confirm Order</span>';
+                return;
+            }
+
+            try {
+                // 1. Create Payment Method via Stripe
+                const { paymentMethod, error } = await stripe.createPaymentMethod({
+                    type: 'card',
+                    card: card,
+                    billing_details: {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('shipping_phone').value,
+                        address: {
+                            line1: document.getElementById('address').value,
+                            line2: document.getElementById('apt').value,
+                            city: document.getElementById('city').value,
+                            state: document.getElementById('province').value,
+                            postal_code: postal_code,
+                            country: 'CA'
+                        }
+                    },
+                });
+
+                if (error) {
+                    showNotification(error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-lock"></i><span>Confirm Order</span>';
+                    return;
+                }
+
+                // 2. Send to our server to process
+                const response = await fetch('/process-merch-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        payment_method_id: paymentMethod.id,
+                        email: document.getElementById('email').value,
+                        name: document.getElementById('name').value,
+                        phone: document.getElementById('shipping_phone').value,
+                        address: document.getElementById('address').value,
+                        apt: document.getElementById('apt').value,
+                        city: document.getElementById('city').value,
+                        province: document.getElementById('province').value,
+                        postal_code: postal_code,
+                        items: cart,
+                        amount: cart.reduce((sum, i) => sum + (i.price * i.quantity), 0) * 100 // Amount in cents
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    localStorage.removeItem('latys_merch_cart');
+                    window.location.href = `merch-success.html?order_id=${result.order_id}`;
+                } else if (result.requires_action) {
+                    // Handle 3D Secure
+                    const { error: confirmError } = await stripe.confirmCardPayment(result.client_secret);
+                    if (confirmError) {
+                        showNotification(confirmError.message);
+                    } else {
+                        localStorage.removeItem('latys_merch_cart');
+                        window.location.href = 'merch-success.html';
+                    }
+                } else {
+                    showNotification(result.error || 'Payment failed');
+                }
+
+            } catch (err) {
+                console.error(err);
+                showNotification('An unexpected error occurred');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i><span>Confirm Order</span>';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', loadSummary);
+    </script>
+</body>
+
+</html>

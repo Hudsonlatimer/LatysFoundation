@@ -1,0 +1,46 @@
+# Netlify Configuration for Laty's Foundation
+
+[build]
+  command = "echo 'No build step required'"
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/process-merch-payment"
+  to = "/.netlify/functions/process-merch-payment"
+  status = 200
+
+[[redirects]]
+  from = "/process-custom-payment"
+  to = "/.netlify/functions/process-custom-payment"
+  status = 200
+
+[[redirects]]
+  from = "/inventory"
+  to = "/.netlify/functions/get-inventory"
+  status = 200
+
+[[redirects]]
+  from = "/.netlify/functions/:name"
+  to = "/.netlify/functions/:name"
+  status = 200
+
+# Fallback to index.html for SPA behavior
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  condition = "!DeployPreview && !Branch"
+
+# Environment variables
+[context.production]
+  environment = { STRIPE_SECRET_KEY = "", EMAIL_USER = "Latysfoundation@gmail.com", EMAIL_PASSWORD = "", ADMIN_PASSWORD = "admin123" }
+
+[context.preview]
+  environment = { STRIPE_SECRET_KEY = "", EMAIL_USER = "Latysfoundation@gmail.com", EMAIL_PASSWORD = "", ADMIN_PASSWORD = "admin123" }
+
+[context.deploy-preview]
+  environment = { STRIPE_SECRET_KEY = "", EMAIL_USER = "Latysfoundation@gmail.com", EMAIL_PASSWORD = "", ADMIN_PASSWORD = "admin123" }

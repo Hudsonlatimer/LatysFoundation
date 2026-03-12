@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#1a1a1a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Laty's Foundation - Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="assets/main.png" type="image/png" />
+
+    <!-- Mobile Optimizations CSS -->
+    <link rel="stylesheet" href="mobile-optimizations.css">
+
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #1a1a1a; color: #f1f1f1; }
+        .nav-link-active { color: #c8102e; position: relative; }
+        .nav-link-active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background-color: #c8102e; }
+        
+        /* Enhanced visual effects */
+        .section-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(200, 16, 46, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #c8102e 0%, #a00e26 100%);
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #a00e26 0%, #8a0c20 100%);
+            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .form-input {
+            background: rgba(26, 26, 26, 0.8);
+            border: 2px solid rgba(200, 16, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #c8102e;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+            background: rgba(26, 26, 26, 0.9);
+        }
+        
+        /* Target specific green elements that might be causing the vertical bar */
+        .bg-green-600 {
+            display: none !important;
+        }
+        
+        /* Hide any notification elements that might be mispositioned */
+        #notification {
+            display: none !important;
+        }
+        
+        #success-message {
+            display: none;
+        }
+        
+        #success-message.show {
+            display: block !important;
+        }
+        
+        #notification.fixed.bottom-6.left-6 {
+            display: none !important;
+        }
+        
+        /* Hide any potential green highlights or borders */
+        [class*="green"] {
+            background-color: transparent !important;
+        }
+        
+        
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header id="navbar" class="bg-[#1a1a1a] bg-opacity-90 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0"><a href="index.html" class="flex items-center space-x-2"><img class="h-16 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a></div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="index.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Home</a>
+                        <a href="story.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Our Story</a>
+                        <a href="about.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">About Us</a>
+                        <a href="scholarships.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Scholarships</a>
+                        <a href="events.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Events</a>
+                        <a href="merch.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Merch</a>
+                        <a href="donate.html" class="nav-link text-gray-300 hover:text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Donate</a>
+                        <a href="contact.html" class="nav-link nav-link-active text-[#c8102e] px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300">Contact</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-[#1a1a1a] border-t border-gray-700">
+                <a href="index.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="story.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Our Story</a>
+                <a href="scholarships.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Scholarships</a>
+                <a href="about.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About Us</a>
+                <a href="events.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Events</a>
+                <a href="merch.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Merch</a>
+                <a href="donate.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donate</a>
+                <a href="contact.html" class="mobile-nav-link text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 sm:py-28 section-bg">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-white uppercase">Get In <span class="text-[#c8102e]">Touch</span></h1>
+                    <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-300">We'd love to hear from you. Whether you have a question, a suggestion, or want to get involved, please reach out.</p>
+                    
+                </div>
+
+                <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 bg-[#2a2a2a] p-8 sm:p-12 rounded-lg shadow-xl card-hover border border-gray-700">
+                    <!-- Left Column: Form -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-6">Send Us a Message</h2>
+                        
+                        <!-- Error Message Display -->
+                        <div id="error-message" class="hidden mb-6 p-4 bg-red-600 text-white rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-exclamation-triangle mr-3"></i>
+                                <div>
+                                    <p class="font-semibold">Please correct the following errors:</p>
+                                    <ul id="error-list" class="list-disc list-inside mt-2 text-sm"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Success Message Display -->
+                        <div id="success-message" class="hidden mb-6 p-4 bg-green-600 text-white rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-3"></i>
+                                <div>
+                                    <p class="font-semibold">Message sent successfully!</p>
+                                    <p class="text-sm mt-1">Thank you for contacting us. We'll get back to you soon.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form action="https://formspree.io/f/mjkabyap" method="POST" id="contact-form">
+                            <!-- Hidden fields for Formspree configuration -->
+                            <input type="hidden" name="_subject" value="New Contact Form Message - Laty's Foundation">
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
+                                    <input type="text" name="name" id="name" placeholder="Full Name" required class="w-full form-input text-white py-3 px-4 rounded-lg focus:outline-none text-base">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
+                                    <input type="email" name="email" id="email" placeholder="Email Address" required class="w-full form-input text-white py-3 px-4 rounded-lg focus:outline-none text-base">
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject *</label>
+                                <input type="text" name="subject" id="subject" placeholder="Subject" required class="w-full form-input text-white py-3 px-4 rounded-lg focus:outline-none text-base">
+                            </div>
+                            <div class="mt-6">
+                                <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Your Message *</label>
+                                <textarea name="message" id="message" rows="5" placeholder="Your Message" required class="w-full form-input text-white py-3 px-4 rounded-lg focus:outline-none text-base"></textarea>
+                            </div>
+                            <div class="mt-8">
+                                <button type="submit" class="w-full btn-primary text-white font-bold py-3 sm:py-4 px-6 sm:px-10 rounded-lg text-base sm:text-lg uppercase">
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Right Column: Contact Info -->
+                    <div class="flex flex-col justify-center">
+                        <div class="bg-cover bg-center rounded-lg p-8 h-full" style="background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('');">
+                           <h3 class="text-3xl font-bold text-white mb-6">Contact Information</h3>
+                            <ul class="space-y-6 text-lg">
+                                <li class="flex items-start">
+                                    <i class="fas fa-envelope mt-1 mr-4 text-[#c8102e] flex-shrink-0"></i>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-semibold text-white">Email Us</h4>
+                                        <a href="mailto:Latysfoundation@gmail.com" class="text-gray-300 hover:text-[#c8102e] transition-colors duration-300 break-all">Latysfoundation@gmail.com</a>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-phone mt-1 mr-4 text-[#c8102e]"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Call Us</h4>
+                                        <span class="text-gray-300">(786) 883-5208</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-map-marker-alt mt-1 mr-4 text-[#c8102e]"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Mailing Address</h4>
+                                        <p class="text-gray-300">1581 South Park St Unit 309<br>Halifax NS B3J 0H1</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+<!-- Footer -->
+    <footer class="bg-black text-gray-400">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="mb-6 md:mb-0">
+                    <a href="index.html" class="flex items-center mb-4"><img class="h-12 w-auto" src="assets/main.png" alt="Laty's Foundation Logo"></a>
+                    <p class="text-sm">Honoring a legacy by empowering the future of young athletes through scholarships and community support.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-[#c8102e] transition-colors duration-300">Home</a></li>
+                        <li><a href="story.html" class="hover:text-[#c8102e] transition-colors duration-300">Our Story</a></li>
+                        <li><a href="scholarships.html" class="hover:text-[#c8102e] transition-colors duration-300">Scholarships</a></li>
+                        <li><a href="merch.html" class="hover:text-[#c8102e] transition-colors duration-300">Merch</a></li>
+                        <li><a href="donate.html" class="hover:text-[#c8102e] transition-colors duration-300">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="contact.html" class="hover:text-[#c8102e] transition-colors duration-300">Contact Us</a></li>
+                        <li><a href="privacy.html" class="hover:text-[#c8102e] transition-colors duration-300">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-[#c8102e] transition-colors duration-300">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4 uppercase tracking-wider">Get in Touch</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><i class="fas fa-envelope mr-3 text-[#c8102e]"></i><a href="mailto:Latysfoundation@gmail.com" class="hover:text-[#c8102e] transition-colors duration-300">Latysfoundation@gmail.com</a></li>
+                        <li class="flex items-center"><i class="fas fa-phone mr-3 text-[#c8102e]"></i><span>(786) 883-5208</span></li>
+                    </ul>
+                 <div class="flex space-x-4 mt-6">
+                        <a href="https://x.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-x-twitter fa-2x"></i></a>
+                        <a href="https://instagram.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="https://facebook.com/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="https://linkedin.com/company/latysfoundation" target="_blank" rel="noopener noreferrer" class="hover:text-[#c8102e] transition duration-300"><i class="fab fa-linkedin-in fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-900 py-4"><div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm"><p>&copy; 2026 Laty's Foundation. All Rights Reserved.</p></div>        </div>
+    </footer>
+
+    <!-- Custom Slide-in Notification -->
+    <div id="notification" class="fixed bottom-6 left-6 transform -translate-x-full transition-transform duration-500 ease-in-out z-50">
+        <div class="bg-green-600 text-white px-6 py-4 rounded-lg shadow-xl flex items-center space-x-3">
+            <div class="flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <div>
+                <p class="font-semibold">Message Sent!</p>
+                <p class="text-sm opacity-90">We'll get back to you soon.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Mobile Menu Toggle ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuIcons = mobileMenuButton.querySelectorAll('svg');
+            mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); mobileMenuIcons.forEach(icon => icon.classList.toggle('hidden')); });
+
+            // --- Active Nav Link ---
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-link').forEach(link => { if (link.getAttribute('href') === 'contact.html') { link.classList.add('nav-link-active'); } });
+
+            // --- Custom Validation Functions ---
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            function showFieldError(fieldId) {
+                const field = document.getElementById(fieldId);
+                field.classList.add('border-red-500');
+                field.classList.remove('border-gray-500');
+            }
+
+            function clearFieldError(fieldId) {
+                const field = document.getElementById(fieldId);
+                field.classList.remove('border-red-500');
+                field.classList.add('border-gray-500');
+            }
+
+            function showErrorMessage(errors) {
+                const errorMessage = document.getElementById('error-message');
+                const errorList = document.getElementById('error-list');
+                
+                errorList.innerHTML = '';
+                errors.forEach(error => {
+                    const li = document.createElement('li');
+                    li.textContent = error;
+                    errorList.appendChild(li);
+                });
+                
+                errorMessage.classList.remove('hidden');
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            function hideErrorMessage() {
+                const errorMessage = document.getElementById('error-message');
+                errorMessage.classList.add('hidden');
+            }
+
+            function showSuccessMessage() {
+                const successMessage = document.getElementById('success-message');
+                successMessage.classList.remove('hidden');
+                successMessage.classList.add('show');
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    hideSuccessMessage();
+                }, 5000);
+            }
+
+            function hideSuccessMessage() {
+                const successMessage = document.getElementById('success-message');
+                successMessage.classList.add('hidden');
+                successMessage.classList.remove('show');
+            }
+
+            function validateContactForm() {
+                const errors = [];
+                const requiredFields = [
+                    { id: 'name', name: 'Full Name' },
+                    { id: 'email', name: 'Email Address' },
+                    { id: 'subject', name: 'Subject' },
+                    { id: 'message', name: 'Message' }
+                ];
+
+                // Clear all previous error styles
+                requiredFields.forEach(field => {
+                    clearFieldError(field.id);
+                });
+
+                // Check required fields
+                requiredFields.forEach(field => {
+                    const element = document.getElementById(field.id);
+                    if (!element || element.value.trim() === '') {
+                        errors.push(`${field.name} is required`);
+                        showFieldError(field.id);
+                    }
+                });
+
+                // Validate email format
+                const email = document.getElementById('email').value.trim();
+                if (email && !validateEmail(email)) {
+                    errors.push('Please enter a valid email address');
+                    showFieldError('email');
+                }
+
+                // Validate message length (minimum 10 characters)
+                const message = document.getElementById('message').value.trim();
+                if (message && message.length < 10) {
+                    errors.push('Message must be at least 10 characters long');
+                    showFieldError('message');
+                }
+
+                // Validate subject length (minimum 3 characters)
+                const subject = document.getElementById('subject').value.trim();
+                if (subject && subject.length < 3) {
+                    errors.push('Subject must be at least 3 characters long');
+                    showFieldError('subject');
+                }
+
+                // Validate name length (minimum 2 characters)
+                const name = document.getElementById('name').value.trim();
+                if (name && name.length < 2) {
+                    errors.push('Name must be at least 2 characters long');
+                    showFieldError('name');
+                }
+
+                return errors;
+            }
+
+            // --- Custom Form Submission with AJAX ---
+            const contactForm = document.querySelector('form');
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent;
+            const notification = document.getElementById('notification');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); // Always prevent default submission
+                
+                // Hide previous messages
+                hideErrorMessage();
+                hideSuccessMessage();
+                
+                // Validate form
+                const errors = validateContactForm();
+                
+                if (errors.length > 0) {
+                    showErrorMessage(errors);
+                    return;
+                }
+                
+                // Change button state for user feedback
+                submitButton.textContent = 'Sending...';
+                submitButton.disabled = true;
+                
+                // Submit form via AJAX to Formspree
+                const formData = new FormData(contactForm);
+                
+                fetch('https://formspree.io/f/mjkabyap', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    console.log('Response status:', response.status);
+                    console.log('Response ok:', response.ok);
+                    if (response.ok) {
+                        showSuccessMessage();
+                        contactForm.reset(); // Clear the form
+                    } else {
+                        return response.text().then(text => {
+                            console.error('Form submission failed:', text);
+                            throw new Error('Form submission failed: ' + response.status);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('Form submission error:', error);
+                    showErrorMessage(['Failed to send message. Please try again later.']);
+                })
+                .finally(() => {
+                    // Reset button state
+                    submitButton.textContent = originalButtonText;
+                    submitButton.disabled = false;
+                });
+            });
+            
+            // --- Show Notification Function ---
+            function showNotification(success = true) {
+                const notificationContent = notification.querySelector('div');
+                const icon = notification.querySelector('svg');
+                const title = notification.querySelector('p.font-semibold');
+                const subtitle = notification.querySelector('p.text-sm');
+                
+                if (success) {
+                    notificationContent.className = 'bg-green-600 text-white px-6 py-4 rounded-lg shadow-xl flex items-center space-x-3';
+                    icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>';
+                    title.textContent = 'Message Sent!';
+                    subtitle.textContent = "We'll get back to you soon.";
+                } else {
+                    notificationContent.className = 'bg-red-600 text-white px-6 py-4 rounded-lg shadow-xl flex items-center space-x-3';
+                    icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+                    title.textContent = 'Error!';
+                    subtitle.textContent = 'Please try again later.';
+                }
+                
+                // Slide in
+                notification.style.transform = 'translateX(0)';
+                
+                // Slide out after 3 seconds
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(-100%)';
+                }, 3000);
+            }
+
+            // --- Real-time field validation (clear errors as user types) ---
+            const allFields = document.querySelectorAll('input, textarea');
+            allFields.forEach(field => {
+                field.addEventListener('input', function() {
+                    if (this.classList.contains('border-red-500')) {
+                        clearFieldError(this.id);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
